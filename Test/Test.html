@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional computer maintenance, troubleshooting and installation services. Contact us for help with your computer.">
+    <meta name="description" content="Professional computer maintenance, troubleshooting and installation services.">
     <title>TechCare | Tietokonepalvelut</title>
 
     <style>
@@ -22,9 +22,7 @@
             line-height: 1.6;
         }
 
-        a {
-            text-decoration: none;
-        }
+        a { text-decoration: none; }
 
         .container {
             width: 90%;
@@ -51,6 +49,12 @@
             color: #38bdf8;
         }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
         .nav-links {
             display: flex;
             gap: 25px;
@@ -63,8 +67,28 @@
             transition: 0.3s;
         }
 
-        .nav-links a:hover {
-            color: #38bdf8;
+        .nav-links a:hover { color: #38bdf8; }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-selector button {
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            padding: 5px 8px;
+            cursor: pointer;
+            font-size: 23px;
+            transition: 0.3s;
+        }
+
+        .language-selector button:hover,
+        .language-selector button.active {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.15);
         }
 
         .hero {
@@ -101,9 +125,7 @@
             transform: translateY(-2px);
         }
 
-        section {
-            padding: 75px 0;
-        }
+        section { padding: 75px 0; }
 
         .section-title {
             text-align: center;
@@ -149,13 +171,9 @@
             color: #101c35;
         }
 
-        .service-card p {
-            color: #64748b;
-        }
+        .service-card p { color: #64748b; }
 
-        .about {
-            background: #eaf2fb;
-        }
+        .about { background: #eaf2fb; }
 
         .about-content {
             max-width: 800px;
@@ -168,9 +186,7 @@
             font-size: 17px;
         }
 
-        .contact-section {
-            background: white;
-        }
+        .contact-section { background: white; }
 
         .contact-wrapper {
             display: grid;
@@ -192,14 +208,7 @@
 
         .contact-info a {
             color: #0284c7;
-            text-decoration: none;
             font-weight: bold;
-        }
-
-        .contact-info {
-            display: block;
-            visibility: visible;
-            opacity: 1;
         }
 
         .contact-form {
@@ -208,9 +217,7 @@
             border-radius: 12px;
         }
 
-        .form-group {
-            margin-bottom: 18px;
-        }
+        .form-group { margin-bottom: 18px; }
 
         .contact-form label {
             display: block;
@@ -261,13 +268,16 @@
             text-align: center;
         }
 
-        footer p {
-            font-size: 14px;
-        }
+        footer p { font-size: 14px; }
 
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 12px;
             }
 
             .nav-links {
@@ -276,324 +286,509 @@
                 gap: 15px;
             }
 
-            .hero {
-                padding: 75px 20px;
-            }
+            .hero { padding: 75px 20px; }
 
-            .hero h1 {
-                font-size: 34px;
-            }
+            .hero h1 { font-size: 34px; }
 
-            .services {
-                grid-template-columns: 1fr;
-            }
+            .services { grid-template-columns: 1fr; }
 
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
+            .contact-wrapper { grid-template-columns: 1fr; }
 
-            .section-title {
-                font-size: 27px;
-            }
+            .section-title { font-size: 27px; }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#home" class="logo">TechCare</a>
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">TechCare</a>
 
+            <div class="nav-right">
                 <ul class="nav-links">
-                    <li><a href="#home">Koti</a></li>
-                    <li><a href="#services">Palvelut</a></li>
-                    <li><a href="#about">Tietoja</a></li>
-                    <li><a href="#contact">Yhteystiedot</a></li>
+                    <li><a href="#home" data-i18n="navHome">Koti</a></li>
+                    <li><a href="#services" data-i18n="navServices">Palvelut</a></li>
+                    <li><a href="#about" data-i18n="navAbout">Tietoja</a></li>
+                    <li><a href="#contact" data-i18n="navContact">Yhteystiedot</a></li>
                 </ul>
-            </nav>
-        </div>
-    </header>
 
-    <section class="hero" id="home">
-        <div class="container">
-            <h1>Ammattimaiset tietokonepalvelut</h1>
-
-            <p>
-                Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita, joiden avulla tekniikka voi toimia sujuvasti.
-            </p>
-
-            <a href="#contact" class="button">Ota yhteyttä</a>
-        </div>
-    </section>
-
-    <section id="services">
-        <div class="container">
-            <h2 class="section-title">Palvelumme</h2>
-
-            <p class="section-description">
-                Tietokoneen ylläpidosta uusiin asennuksiin,
-                autamme sinua teknologian tarpeissasi.
-            </p>
-
-            <div class="services">
-
-                <div class="service-card">
-                    <div class="service-icon">🛠️</div>
-
-                    <h3>Tietokoneen ylläpito</h3>
-
-                    <p>
-                        Tietokoneiden puhdistus, suorituskyvyn parannukset, ohjelmistopäivitykset ja yleinen ylläpito tietokoneen pitämiseksi oikein.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">💻</div>
-
-                    <h3>Tietokoneen asennus</h3>
-
-                    <p>
-                        Käyttöjärjestelmän asennus, tietokoneen
-                        asetus, ajureiden asennus ja määritys
-                        uusille tietokoneille.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🔧</div>
-
-                    <h3>Vianetsintä</h3>
-
-                    <p>
-                        Automaattinen vianetsintä, hidastuvuuden poistaminen,
-                        ohjelmistoviat, yhteysvirheet ja muut tekniset ongelmat, mukaan lukien laitteistoviat
-                        ja muut tekniset vaikeudet.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content">
-
-                <h2 class="section-title">Tietoa TechCaresta</h2>
-
-                <p>
-                    TechCare on tietokonepalvelukäsitteessä, joka keskittyy
-                    auttamaan yksilöitä ja yrityksiä teknologian
-                    päivittäisissä tarpeissa. Riippumatta siitä,
-                    tarvitsetko apua uuden tietokoneen asennuksessa,
-                    olemassa olevan laitteen ylläpidossa tai teknisen
-                    ongelman ratkaisussa, olemme täällä auttamassa.
-                    Tavoitteenamme on tehdä tietokoneen ylläpito ja
-                    asennus yksinkertaista, luotettavaa ja saavutettavaa.
-                </p>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-        <div class="container">
-
-            <h2 class="section-title">Ota yhteyttä</h2>
-
-            <p class="section-description">
-                Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa?
-                Täytä alla oleva lomake ja kerro meille mitä tarvitset.
-            </p>
-
-            <div class="contact-wrapper">
-
-                <div class="contact-info">
-
-                    <h3>Ota yhteyttä</h3>
-
-                    <p>
-                        Lähetä meille viesti, joka kuvaa tietokoneesi ongelmaa tai etsimääsi palvelua.
-                    </p>
-
-                    <p>
-                        <strong>Email 1:</strong><br>
-                        <a href="mailto:lievonenmiko@gmail.com">
-                            lievonenmiko@gmail.com
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>Phone number 1:</strong><br>
-                        <a href="tel:+358456075039">
-                            045 607 5039
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>Email 2:</strong><br>
-                        <a href="mailto:autohuoltopaivassa@gmail.com">
-                            autohuoltopaivassa@gmail.com
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>Phone number 2:</strong><br>
-                        <a href="tel:+358449893422">
-                            044 989 3422
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>Palvelun saatavuus:</strong><br>
-                        Ajanvarauksella.
-                    </p>
-
-                </div>
-
-                <form class="contact-form" id="contactForm">
-
-                    <div class="form-group">
-                        <label for="name">Nimesi</label>
-
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Anna nimesi"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Sähköpostisi</label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Anna sähköpostiosoitteesi"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="service">Mitä palvelua tarvitset?</label>
-
-                        <select id="service" name="service" required>
-                            <option value="">Valitse palvelu</option>
-                            <option value="Tietokoneen ylläpito">
-                                Tietokoneen ylläpito
-                            </option>
-                            <option value="Tietokoneen asennus">
-                                Tietokoneen asennus
-                            </option>
-                            <option value="Vianetsintä">
-                                Vianetsintä
-                            </option>
-                            <option value="Other">
-                                Muu
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="device">Tietokone tai laite</label>
-
-                        <input
-                            type="text"
-                            id="device"
-                            name="device"
-                            placeholder="Esimerkiksi: HP laptop, desktop PC..."
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Kuvaile ongelmaasi</label>
-
-                        <textarea
-                            id="message"
-                            name="message"
-                            placeholder="Kuvaile ongelmaasi..."
-                            required
-                        ></textarea>
-                    </div>
-
-                    <button type="submit" class="button">
-                        Lähetä viesti
+                <div class="language-selector" aria-label="Select language">
+                    <button type="button" id="fiButton"
+                        class="active" aria-label="Suomi"
+                        aria-pressed="true" onclick="changeLanguage('fi')">
+                        🇫🇮
                     </button>
 
-                    <p id="form-message" role="status" aria-live="polite"></p>
-
-                </form>
-
+                    <button type="button" id="enButton"
+                        aria-label="English"
+                        aria-pressed="false" onclick="changeLanguage('en')">
+                        🇬🇧
+                    </button>
+                </div>
             </div>
-        </div>
-    </section>
+        </nav>
+    </div>
+</header>
 
-    <footer>
-        <div class="container">
-            <p>
-                &copy; <span id="year"></span> TechCare.
-                Kaikki oikeudet pidätetään.
+<section class="hero" id="home">
+    <div class="container">
+        <h1 data-i18n="heroTitle">Ammattimaiset tietokonepalvelut</h1>
+
+        <p data-i18n="heroDescription">
+            Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia
+            tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita,
+            joiden avulla tekniikka voi toimia sujuvasti.
+        </p>
+
+        <a href="#contact" class="button" data-i18n="heroButton">
+            Ota yhteyttä
+        </a>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2 class="section-title" data-i18n="servicesTitle">Palvelumme</h2>
+
+        <p class="section-description" data-i18n="servicesDescription">
+            Tietokoneen ylläpidosta uusiin asennuksiin,
+            autamme sinua teknologian tarpeissasi.
+        </p>
+
+        <div class="services">
+
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3 data-i18n="service1Title">Tietokoneen ylläpito</h3>
+                <p data-i18n="service1Description">
+                    Tietokoneiden puhdistus, suorituskyvyn parannukset,
+                    ohjelmistopäivitykset ja yleinen ylläpito
+                    tietokoneen pitämiseksi kunnossa.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3 data-i18n="service2Title">Tietokoneen asennus</h3>
+                <p data-i18n="service2Description">
+                    Käyttöjärjestelmän asennus, tietokoneen asetukset,
+                    ajureiden asennus ja uusien tietokoneiden määritys.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3 data-i18n="service3Title">Vianetsintä</h3>
+                <p data-i18n="service3Description">
+                    Hitauden poistaminen, ohjelmistoviat, yhteysvirheet,
+                    laitteistoviat ja muut tekniset ongelmat.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <h2 class="section-title" data-i18n="aboutTitle">
+                Tietoa TechCaresta
+            </h2>
+
+            <p data-i18n="aboutDescription">
+                TechCare on tietokonepalveluihin keskittyvä palvelu,
+                joka auttaa yksityishenkilöitä ja yrityksiä
+                päivittäisissä teknologian tarpeissa. Tarvitsetpa
+                apua uuden tietokoneen asennuksessa, olemassa olevan
+                laitteen ylläpidossa tai teknisen ongelman
+                ratkaisemisessa, olemme täällä auttamassa.
+                Tavoitteenamme on tehdä tietokonepalveluista
+                yksinkertaisia, luotettavia ja helposti saatavilla olevia.
             </p>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <script>
-        // Automatically update the copyright year
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+<section class="contact-section" id="contact">
+    <div class="container">
 
-        // Contact form functionality
-        document.getElementById("contactForm").addEventListener(
-            "submit",
-            function(event) {
-                event.preventDefault();
+        <h2 class="section-title" data-i18n="contactTitle">
+            Ota yhteyttä
+        </h2>
 
-                // Both business email addresses
-                const businessEmail =
-                    "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
+        <p class="section-description" data-i18n="contactDescription">
+            Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa?
+            Täytä alla oleva lomake ja kerro meille, mitä tarvitset.
+        </p>
 
-                const name = document.getElementById("name").value.trim();
-                const email = document.getElementById("email").value.trim();
-                const service = document.getElementById("service").value;
-                const device = document.getElementById("device").value.trim();
-                const message = document.getElementById("message").value.trim();
+        <div class="contact-wrapper">
 
-                if (!name || !email || !service || !message) {
-                    document.getElementById("form-message").textContent =
-                        "Ole hyvä ja täytä kaikki pakolliset kentät.";
-                    return;
-                }
+            <div class="contact-info">
+                <h3 data-i18n="contactInfoTitle">Ota yhteyttä</h3>
 
-                const subject = encodeURIComponent(
-                    "Uusi tietokonepalvelu kysely - " + service
-                );
+                <p data-i18n="contactInfoDescription">
+                    Lähetä meille viesti, joka kuvaa tietokoneesi
+                    ongelmaa tai etsimääsi palvelua.
+                </p>
 
-                const body = encodeURIComponent(
-                    "Uusi asiakaskysely\n\n" +
-                    "Nimi: " + name + "\n" +
-                    "Email: " + email + "\n" +
-                    "Pyydetty palvelu: " + service + "\n" +
-                    "Laitteisto: " + (device || "Ei määritelty") + "\n\n" +
-                    "Viesti:\n" + message
-                );
+                <p>
+                    <strong>Email 1:</strong><br>
+                    <a href="mailto:lievonenmiko@gmail.com">
+                        lievonenmiko@gmail.com
+                    </a>
+                </p>
 
-                const mailtoLink =
-                    "mailto:" + businessEmail +
-                    "?subject=" + subject +
-                    "&body=" + body;
+                <p>
+                    <strong data-i18n="phone1Label">Puhelinnumero 1:</strong><br>
+                    <a href="tel:+358456075039">045 607 5039</a>
+                </p>
 
-                document.getElementById("form-message").textContent =
-                    "Opening your email application...";
+                <p>
+                    <strong>Email 2:</strong><br>
+                    <a href="mailto:autohuoltopaivassa@gmail.com">
+                        autohuoltopaivassa@gmail.com
+                    </a>
+                </p>
 
-                window.location.href = mailtoLink;
+                <p>
+                    <strong data-i18n="phone2Label">Puhelinnumero 2:</strong><br>
+                    <a href="tel:+358449893422">044 989 3422</a>
+                </p>
+
+                <p>
+                    <strong data-i18n="availabilityLabel">Palvelun saatavuus:</strong><br>
+                    <span data-i18n="availabilityText">Ajanvarauksella.</span>
+                </p>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <div class="form-group">
+                    <label for="name" data-i18n="nameLabel">Nimesi</label>
+                    <input type="text" id="name" name="name"
+                        placeholder="Anna nimesi"
+                        data-i18n-placeholder="namePlaceholder" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-i18n="emailLabel">Sähköpostisi</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Anna sähköpostiosoitteesi"
+                        data-i18n-placeholder="emailPlaceholder" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service" data-i18n="serviceLabel">
+                        Mitä palvelua tarvitset?
+                    </label>
+
+                    <select id="service" name="service" required>
+                        <option value="" data-i18n="selectService">
+                            Valitse palvelu
+                        </option>
+                        <option value="Tietokoneen ylläpito"
+                            data-i18n="option1">Tietokoneen ylläpito</option>
+                        <option value="Tietokoneen asennus"
+                            data-i18n="option2">Tietokoneen asennus</option>
+                        <option value="Vianetsintä"
+                            data-i18n="option3">Vianetsintä</option>
+                        <option value="Muu" data-i18n="option4">Muu</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="device" data-i18n="deviceLabel">
+                        Tietokone tai laite
+                    </label>
+                    <input type="text" id="device" name="device"
+                        placeholder="Esimerkiksi: HP laptop, desktop PC..."
+                        data-i18n-placeholder="devicePlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-i18n="messageLabel">
+                        Kuvaile ongelmaasi
+                    </label>
+                    <textarea id="message" name="message"
+                        placeholder="Kuvaile ongelmaasi..."
+                        data-i18n-placeholder="messagePlaceholder"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="button" data-i18n="submitButton">
+                    Lähetä viesti
+                </button>
+
+                <p id="form-message" role="status" aria-live="polite"></p>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>
+            &copy; <span id="year"></span> TechCare.
+            <span data-i18n="copyright">Kaikki oikeudet pidätetään.</span>
+        </p>
+    </div>
+</footer>
+
+<script>
+    const translations = {
+        fi: {
+            navHome: "Koti",
+            navServices: "Palvelut",
+            navAbout: "Tietoja",
+            navContact: "Yhteystiedot",
+
+            heroTitle: "Ammattimaiset tietokonepalvelut",
+            heroDescription: "Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita, joiden avulla tekniikka voi toimia sujuvasti.",
+            heroButton: "Ota yhteyttä",
+
+            servicesTitle: "Palvelumme",
+            servicesDescription: "Tietokoneen ylläpidosta uusiin asennuksiin, autamme sinua teknologian tarpeissasi.",
+
+            service1Title: "Tietokoneen ylläpito",
+            service1Description: "Tietokoneiden puhdistus, suorituskyvyn parannukset, ohjelmistopäivitykset ja yleinen ylläpito tietokoneen pitämiseksi kunnossa.",
+
+            service2Title: "Tietokoneen asennus",
+            service2Description: "Käyttöjärjestelmän asennus, tietokoneen asetukset, ajureiden asennus ja uusien tietokoneiden määritys.",
+
+            service3Title: "Vianetsintä",
+            service3Description: "Hitauden poistaminen, ohjelmistoviat, yhteysvirheet, laitteistoviat ja muut tekniset ongelmat.",
+
+            aboutTitle: "Tietoa TechCaresta",
+            aboutDescription: "TechCare on tietokonepalveluihin keskittyvä palvelu, joka auttaa yksityishenkilöitä ja yrityksiä päivittäisissä teknologian tarpeissa. Tarvitsetpa apua uuden tietokoneen asennuksessa, olemassa olevan laitteen ylläpidossa tai teknisen ongelman ratkaisemisessa, olemme täällä auttamassa. Tavoitteenamme on tehdä tietokonepalveluista yksinkertaisia, luotettavia ja helposti saatavilla olevia.",
+
+            contactTitle: "Ota yhteyttä",
+            contactDescription: "Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa? Täytä alla oleva lomake ja kerro meille, mitä tarvitset.",
+            contactInfoTitle: "Ota yhteyttä",
+            contactInfoDescription: "Lähetä meille viesti, joka kuvaa tietokoneesi ongelmaa tai etsimääsi palvelua.",
+
+            phone1Label: "Puhelinnumero 1:",
+            phone2Label: "Puhelinnumero 2:",
+            availabilityLabel: "Palvelun saatavuus:",
+            availabilityText: "Ajanvarauksella.",
+
+            nameLabel: "Nimesi",
+            namePlaceholder: "Anna nimesi",
+            emailLabel: "Sähköpostisi",
+            emailPlaceholder: "Anna sähköpostiosoitteesi",
+            serviceLabel: "Mitä palvelua tarvitset?",
+            selectService: "Valitse palvelu",
+            option1: "Tietokoneen ylläpito",
+            option2: "Tietokoneen asennus",
+            option3: "Vianetsintä",
+            option4: "Muu",
+            deviceLabel: "Tietokone tai laite",
+            devicePlaceholder: "Esimerkiksi: HP kannettava, pöytätietokone...",
+            messageLabel: "Kuvaile ongelmaasi",
+            messagePlaceholder: "Kuvaile ongelmaasi...",
+            submitButton: "Lähetä viesti",
+            copyright: "Kaikki oikeudet pidätetään.",
+
+            formError: "Ole hyvä ja täytä kaikki pakolliset kentät.",
+            formOpening: "Avataan sähköpostisovellustasi...",
+            emailSubject: "Uusi tietokonepalvelukysely",
+            emailName: "Nimi",
+            emailAddress: "Sähköposti",
+            emailService: "Pyydetty palvelu",
+            emailDevice: "Laite",
+            emailMessage: "Viesti",
+            emailUnknown: "Ei määritelty"
+        },
+
+        en: {
+            navHome: "Home",
+            navServices: "Services",
+            navAbout: "About",
+            navContact: "Contact",
+
+            heroTitle: "Professional Computer Services",
+            heroDescription: "Need help with your computer? We provide reliable computer maintenance, troubleshooting and installation services to keep your technology running smoothly.",
+            heroButton: "Contact Us",
+
+            servicesTitle: "Our Services",
+            servicesDescription: "From computer maintenance to new installations, we are here to help with your technology needs.",
+
+            service1Title: "Computer Maintenance",
+            service1Description: "Computer cleaning, performance improvements, software updates and general maintenance to keep your computer running properly.",
+
+            service2Title: "Computer Installation",
+            service2Description: "Operating system installation, computer setup, driver installation and configuration for new computers.",
+
+            service3Title: "Troubleshooting",
+            service3Description: "Fixing slow performance, software errors, connection problems, hardware faults and other technical issues.",
+
+            aboutTitle: "About TechCare",
+            aboutDescription: "TechCare is a computer service provider focused on helping individuals and businesses with their everyday technology needs. Whether you need help setting up a new computer, maintaining an existing device or solving a technical problem, we are here to help. Our goal is to make computer maintenance and installation simple, reliable and accessible.",
+
+            contactTitle: "Contact Us",
+            contactDescription: "Have a question or need help with your computer? Fill out the form below and tell us what you need.",
+            contactInfoTitle: "Get in Touch",
+            contactInfoDescription: "Send us a message describing your computer problem or the service you are looking for.",
+
+            phone1Label: "Phone Number 1:",
+            phone2Label: "Phone Number 2:",
+            availabilityLabel: "Service Availability:",
+            availabilityText: "By appointment only.",
+
+            nameLabel: "Your Name",
+            namePlaceholder: "Enter your name",
+            emailLabel: "Your Email",
+            emailPlaceholder: "Enter your email address",
+            serviceLabel: "What service do you need?",
+            selectService: "Select a service",
+            option1: "Computer Maintenance",
+            option2: "Computer Installation",
+            option3: "Troubleshooting",
+            option4: "Other",
+            deviceLabel: "Computer or Device",
+            devicePlaceholder: "For example: HP laptop, desktop PC...",
+            messageLabel: "Describe Your Problem",
+            messagePlaceholder: "Describe your problem...",
+            submitButton: "Send Message",
+            copyright: "All rights reserved.",
+
+            formError: "Please fill in all required fields.",
+            formOpening: "Opening your email application...",
+            emailSubject: "New Computer Service Inquiry",
+            emailName: "Name",
+            emailAddress: "Email",
+            emailService: "Requested Service",
+            emailDevice: "Device",
+            emailMessage: "Message",
+            emailUnknown: "Not specified"
+        }
+    };
+
+    let currentLanguage = "fi";
+
+    function changeLanguage(language) {
+        if (!translations[language]) return;
+
+        currentLanguage = language;
+        const text = translations[language];
+
+        document.documentElement.lang = language;
+
+        // Translate all regular text
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const key = element.dataset.i18n;
+
+            if (text[key]) {
+                element.textContent = text[key];
             }
+        });
+
+        // Translate placeholders
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            const key = element.dataset.i18nPlaceholder;
+
+            if (text[key]) {
+                element.placeholder = text[key];
+            }
+        });
+
+        // Update language button appearance
+        document.getElementById("fiButton").classList.toggle(
+            "active", language === "fi"
         );
-    </script>
+
+        document.getElementById("enButton").classList.toggle(
+            "active", language === "en"
+        );
+
+        document.getElementById("fiButton").setAttribute(
+            "aria-pressed", language === "fi"
+        );
+
+        document.getElementById("enButton").setAttribute(
+            "aria-pressed", language === "en"
+        );
+
+        // Update browser tab title
+        document.title = language === "fi"
+            ? "TechCare | Tietokonepalvelut"
+            : "TechCare | Computer Services";
+
+        // Clear previous form messages
+        document.getElementById("form-message").textContent = "";
+
+        // Remember selected language
+        try {
+            localStorage.setItem("techcare-language", language);
+        } catch (error) {
+            // Language selection still works without localStorage.
+        }
+    }
+
+    // Load saved language preference
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    try {
+        const savedLanguage = localStorage.getItem("techcare-language");
+
+        if (savedLanguage && translations[savedLanguage]) {
+            changeLanguage(savedLanguage);
+        }
+    } catch (error) {
+        // Default language remains Finnish.
+    }
+
+    // Contact form functionality
+    document.getElementById("contactForm").addEventListener(
+        "submit", function(event) {
+            event.preventDefault();
+
+            const text = translations[currentLanguage];
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const service = document.getElementById("service").value;
+            const device = document.getElementById("device").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !service || !message) {
+                document.getElementById("form-message").textContent =
+                    text.formError;
+                return;
+            }
+
+            const businessEmail =
+                "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
+
+            const subject = encodeURIComponent(
+                text.emailSubject + " - " + service
+            );
+
+            const body = encodeURIComponent(
+                text.emailName + ": " + name + "\n" +
+                text.emailAddress + ": " + email + "\n" +
+                text.emailService + ": " + service + "\n" +
+                text.emailDevice + ": " +
+                (device || text.emailUnknown) + "\n\n" +
+                text.emailMessage + ":\n" + message
+            );
+
+            const mailtoLink =
+                "mailto:" + businessEmail +
+                "?subject=" + subject +
+                "&body=" + body;
+
+            document.getElementById("form-message").textContent =
+                text.formOpening;
+
+            window.location.href = mailtoLink;
+        }
+    );
+</script>
 
 </body>
 </html>
