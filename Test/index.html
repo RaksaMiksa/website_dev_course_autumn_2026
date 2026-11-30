@@ -549,14 +549,17 @@
     </footer>
 
     <script>
+        // Automatically update the copyright year
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
+        // Contact form functionality
         document.getElementById("contactForm").addEventListener(
             "submit",
             function(event) {
                 event.preventDefault();
 
+                // Both business email addresses
                 const businessEmail =
                     "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
 
