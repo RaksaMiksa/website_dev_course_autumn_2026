@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Professional computer maintenance, troubleshooting and installation services.">
+
     <title>TechCare | Tietokonepalvelut</title>
 
     <style>
@@ -141,6 +143,8 @@
             color: #64748b;
         }
 
+        /* SERVICES */
+
         .services {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -173,7 +177,93 @@
 
         .service-card p { color: #64748b; }
 
-        .about { background: #eaf2fb; }
+        /* COMPUTER INSTALLATION IMAGE GALLERY */
+
+        .installation-gallery {
+            background: #eaf2fb;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .gallery-image-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #e2e8f0;
+        }
+
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #e2e8f0;
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-card h3 {
+            color: #101c35;
+            font-size: 18px;
+            margin: 15px 0 8px;
+        }
+
+        .gallery-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .photo-credit {
+            display: block;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .photo-credit a {
+            color: #0284c7;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .photo-credit a:hover {
+            color: #0369a1;
+        }
+
+        .gallery-note {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        /* ABOUT */
+
+        .about { background: white; }
 
         .about-content {
             max-width: 800px;
@@ -185,6 +275,8 @@
             color: #475569;
             font-size: 17px;
         }
+
+        /* CONTACT */
 
         .contact-section { background: white; }
 
@@ -261,6 +353,8 @@
             font-weight: bold;
         }
 
+        /* FOOTER */
+
         footer {
             background: #101c35;
             color: #cbd5e1;
@@ -269,6 +363,14 @@
         }
 
         footer p { font-size: 14px; }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
         @media (max-width: 768px) {
             nav {
@@ -296,10 +398,22 @@
 
             .section-title { font-size: 27px; }
         }
+
+        @media (max-width: 520px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 230px;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
     <div class="container">
@@ -307,34 +421,46 @@
             <a href="#home" class="logo">TechCare</a>
 
             <div class="nav-right">
+
                 <ul class="nav-links">
                     <li><a href="#home" data-i18n="navHome">Koti</a></li>
                     <li><a href="#services" data-i18n="navServices">Palvelut</a></li>
+                    <li><a href="#installation-gallery" data-i18n="navGallery">Galleria</a></li>
                     <li><a href="#about" data-i18n="navAbout">Tietoja</a></li>
                     <li><a href="#contact" data-i18n="navContact">Yhteystiedot</a></li>
                 </ul>
 
                 <div class="language-selector" aria-label="Select language">
+
                     <button type="button" id="fiButton"
-                        class="active" aria-label="Suomi"
-                        aria-pressed="true" onclick="changeLanguage('fi')">
+                        class="active"
+                        aria-label="Suomi"
+                        aria-pressed="true"
+                        onclick="changeLanguage('fi')">
                         🇫🇮
                     </button>
 
                     <button type="button" id="enButton"
                         aria-label="English"
-                        aria-pressed="false" onclick="changeLanguage('en')">
+                        aria-pressed="false"
+                        onclick="changeLanguage('en')">
                         🇬🇧
                     </button>
+
                 </div>
             </div>
         </nav>
     </div>
 </header>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
     <div class="container">
-        <h1 data-i18n="heroTitle">Ammattimaiset tietokonepalvelut</h1>
+
+        <h1 data-i18n="heroTitle">
+            Ammattimaiset tietokonepalvelut
+        </h1>
 
         <p data-i18n="heroDescription">
             Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia
@@ -345,12 +471,18 @@
         <a href="#contact" class="button" data-i18n="heroButton">
             Ota yhteyttä
         </a>
+
     </div>
 </section>
 
+<!-- SERVICES -->
+
 <section id="services">
     <div class="container">
-        <h2 class="section-title" data-i18n="servicesTitle">Palvelumme</h2>
+
+        <h2 class="section-title" data-i18n="servicesTitle">
+            Palvelumme
+        </h2>
 
         <p class="section-description" data-i18n="servicesDescription">
             Tietokoneen ylläpidosta uusiin asennuksiin,
@@ -361,7 +493,11 @@
 
             <div class="service-card">
                 <div class="service-icon">🛠️</div>
-                <h3 data-i18n="service1Title">Tietokoneen ylläpito</h3>
+
+                <h3 data-i18n="service1Title">
+                    Tietokoneen ylläpito
+                </h3>
+
                 <p data-i18n="service1Description">
                     Tietokoneiden puhdistus, suorituskyvyn parannukset,
                     ohjelmistopäivitykset ja yleinen ylläpito
@@ -371,7 +507,11 @@
 
             <div class="service-card">
                 <div class="service-icon">💻</div>
-                <h3 data-i18n="service2Title">Tietokoneen asennus</h3>
+
+                <h3 data-i18n="service2Title">
+                    Tietokoneen asennus
+                </h3>
+
                 <p data-i18n="service2Description">
                     Käyttöjärjestelmän asennus, tietokoneen asetukset,
                     ajureiden asennus ja uusien tietokoneiden määritys.
@@ -380,7 +520,11 @@
 
             <div class="service-card">
                 <div class="service-icon">🔧</div>
-                <h3 data-i18n="service3Title">Vianetsintä</h3>
+
+                <h3 data-i18n="service3Title">
+                    Vianetsintä
+                </h3>
+
                 <p data-i18n="service3Description">
                     Hitauden poistaminen, ohjelmistoviat, yhteysvirheet,
                     laitteistoviat ja muut tekniset ongelmat.
@@ -391,9 +535,259 @@
     </div>
 </section>
 
+<!-- COMPUTER INSTALLATION IMAGE GALLERY -->
+
+<section class="installation-gallery" id="installation-gallery">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="galleryTitle">
+            Tietokoneen asennus käytännössä
+        </h2>
+
+        <p class="section-description" data-i18n="galleryDescription">
+            Tutustu tietokoneiden kokoamiseen, komponenttien
+            asentamiseen ja valmiisiin tietokoneisiin.
+        </p>
+
+        <div class="gallery-grid">
+
+            <!-- IMAGE 1: RAM INSTALLATION -->
+
+            <figure class="gallery-card">
+
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Hand_holds_RAM_module_above_a_computer_motherboard_illuminated_by_vibrant_red_and_blue_lighting_in_a_dark_setting.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Hand_holds_RAM_module_above_a_computer_motherboard_illuminated_by_vibrant_red_and_blue_lighting_in_a_dark_setting.jpg/960px-Hand_holds_RAM_module_above_a_computer_motherboard_illuminated_by_vibrant_red_and_blue_lighting_in_a_dark_setting.jpg"
+                        alt="RAM module being installed on a computer motherboard"
+                        data-i18n-alt="photo1Alt"
+                        loading="lazy"
+                    >
+
+                </a>
+
+                <figcaption>
+
+                    <h3 data-i18n="photo1Title">
+                        RAM-muistin asentaminen
+                    </h3>
+
+                    <p data-i18n="photo1Description">
+                        RAM-muistin asentaminen emolevylle.
+                    </p>
+
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Hand_holds_RAM_module_above_a_computer_motherboard_illuminated_by_vibrant_red_and_blue_lighting_in_a_dark_setting.jpg"
+                            target="_blank" rel="noopener noreferrer">
+                            Shixart1985
+                        </a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/2.0/"
+                            target="_blank" rel="noopener noreferrer">
+                            CC BY 2.0
+                        </a>
+                    </small>
+
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 2: COMPUTER COMPONENTS -->
+
+            <figure class="gallery-card">
+
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:PC_Build.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/PC_Build.jpg/1280px-PC_Build.jpg"
+                        alt="Computer components prepared for assembly"
+                        data-i18n-alt="photo2Alt"
+                        loading="lazy"
+                    >
+
+                </a>
+
+                <figcaption>
+
+                    <h3 data-i18n="photo2Title">
+                        Tietokoneen komponentit
+                    </h3>
+
+                    <p data-i18n="photo2Description">
+                        Emolevy, prosessori ja muut asennettavat osat.
+                    </p>
+
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:PC_Build.jpg"
+                            target="_blank" rel="noopener noreferrer">
+                            Ariosvaldo Gonzáfoles
+                        </a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/2.0/"
+                            target="_blank" rel="noopener noreferrer">
+                            CC BY 2.0
+                        </a>
+                    </small>
+
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 3: OPEN COMPUTER CASE -->
+
+            <figure class="gallery-card">
+
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Computer_motherboard.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/6/68/Computer_motherboard.jpg"
+                        alt="Inside of a desktop computer showing the motherboard and cables"
+                        data-i18n-alt="photo3Alt"
+                        loading="lazy"
+                    >
+
+                </a>
+
+                <figcaption>
+
+                    <h3 data-i18n="photo3Title">
+                        Tietokoneen sisäosat
+                    </h3>
+
+                    <p data-i18n="photo3Description">
+                        Avoin tietokonekotelo ja emolevyn komponentit.
+                    </p>
+
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Computer_motherboard.jpg"
+                            target="_blank" rel="noopener noreferrer">
+                            Kurt Kaiser
+                        </a>
+                        ·
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+                            target="_blank" rel="noopener noreferrer">
+                            CC0 1.0
+                        </a>
+                    </small>
+
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 4: INTERNAL COMPONENTS AND CABLING -->
+
+            <figure class="gallery-card">
+
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Computer_2008_inside.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Computer_2008_inside.jpg/1280px-Computer_2008_inside.jpg"
+                        alt="Inside of a desktop computer showing the CPU cooler and cables"
+                        data-i18n-alt="photo4Alt"
+                        loading="lazy"
+                    >
+
+                </a>
+
+                <figcaption>
+
+                    <h3 data-i18n="photo4Title">
+                        Emolevy ja kaapelointi
+                    </h3>
+
+                    <p data-i18n="photo4Description">
+                        Prosessorin jäähdytys ja tietokoneen sisäinen kaapelointi.
+                    </p>
+
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Computer_2008_inside.jpg"
+                            target="_blank" rel="noopener noreferrer">
+                            DmitroCzegovets
+                        </a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/4.0/"
+                            target="_blank" rel="noopener noreferrer">
+                            CC BY 4.0
+                        </a>
+                    </small>
+
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 5: FINISHED COMPUTER -->
+
+            <figure class="gallery-card">
+
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Samuel_Sulcer_building_a_computer_4_finished_computer.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/8/86/Samuel_Sulcer_building_a_computer_4_finished_computer.jpg"
+                        alt="A completed assembled desktop computer"
+                        data-i18n-alt="photo5Alt"
+                        loading="lazy"
+                    >
+
+                </a>
+
+                <figcaption>
+
+                    <h3 data-i18n="photo5Title">
+                        Valmis pöytätietokone
+                    </h3>
+
+                    <p data-i18n="photo5Description">
+                        Valmis tietokone komponenttien asentamisen jälkeen.
+                    </p>
+
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Samuel_Sulcer_building_a_computer_4_finished_computer.jpg"
+                            target="_blank" rel="noopener noreferrer">
+                            Tomwsulcer
+                        </a>
+                        ·
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+                            target="_blank" rel="noopener noreferrer">
+                            CC0 1.0
+                        </a>
+                    </small>
+
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <p class="gallery-note" data-i18n="galleryNote">
+            Kuvien alkuperäiset lähteet ja käyttöoikeudet löytyvät
+            kuvaajakohtaisista linkeistä.
+        </p>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
 <section class="about" id="about">
     <div class="container">
+
         <div class="about-content">
+
             <h2 class="section-title" data-i18n="aboutTitle">
                 Tietoa TechCaresta
             </h2>
@@ -408,9 +802,12 @@
                 Tavoitteenamme on tehdä tietokonepalveluista
                 yksinkertaisia, luotettavia ja helposti saatavilla olevia.
             </p>
+
         </div>
     </div>
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact-section" id="contact">
     <div class="container">
@@ -427,7 +824,10 @@
         <div class="contact-wrapper">
 
             <div class="contact-info">
-                <h3 data-i18n="contactInfoTitle">Ota yhteyttä</h3>
+
+                <h3 data-i18n="contactInfoTitle">
+                    Ota yhteyttä
+                </h3>
 
                 <p data-i18n="contactInfoDescription">
                     Lähetä meille viesti, joka kuvaa tietokoneesi
@@ -442,11 +842,6 @@
                 </p>
 
                 <p>
-                    <strong data-i18n="phone1Label">Puhelinnumero 1:</strong><br>
-                    <a href="tel:+358456075039">045 607 5039</a>
-                </p>
-
-                <p>
                     <strong>Email 2:</strong><br>
                     <a href="mailto:autohuoltopaivassa@gmail.com">
                         autohuoltopaivassa@gmail.com
@@ -454,68 +849,137 @@
                 </p>
 
                 <p>
-                    <strong data-i18n="phone2Label">Puhelinnumero 2:</strong><br>
-                    <a href="tel:+358449893422">044 989 3422</a>
+                    <strong data-i18n="phone1Label">
+                        Puhelinnumero 1:
+                    </strong><br>
+
+                    <a href="tel:+358456075039">
+                        045 607 5039
+                    </a>
                 </p>
 
                 <p>
-                    <strong data-i18n="availabilityLabel">Palvelun saatavuus:</strong><br>
-                    <span data-i18n="availabilityText">Ajanvarauksella.</span>
+                    <strong data-i18n="phone2Label">
+                        Puhelinnumero 2:
+                    </strong><br>
+
+                    <a href="tel:+358449893422">
+                        044 989 3422
+                    </a>
                 </p>
+
+                <p>
+                    <strong data-i18n="availabilityLabel">
+                        Palvelun saatavuus:
+                    </strong><br>
+
+                    <span data-i18n="availabilityText">
+                        Ajanvarauksella.
+                    </span>
+                </p>
+
             </div>
+
+            <!-- CONTACT FORM -->
 
             <form class="contact-form" id="contactForm">
 
                 <div class="form-group">
-                    <label for="name" data-i18n="nameLabel">Nimesi</label>
-                    <input type="text" id="name" name="name"
+
+                    <label for="name" data-i18n="nameLabel">
+                        Nimesi
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
                         placeholder="Anna nimesi"
-                        data-i18n-placeholder="namePlaceholder" required>
+                        data-i18n-placeholder="namePlaceholder"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label for="email" data-i18n="emailLabel">Sähköpostisi</label>
-                    <input type="email" id="email" name="email"
+
+                    <label for="email" data-i18n="emailLabel">
+                        Sähköpostisi
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
                         placeholder="Anna sähköpostiosoitteesi"
-                        data-i18n-placeholder="emailPlaceholder" required>
+                        data-i18n-placeholder="emailPlaceholder"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="service" data-i18n="serviceLabel">
                         Mitä palvelua tarvitset?
                     </label>
 
                     <select id="service" name="service" required>
+
                         <option value="" data-i18n="selectService">
                             Valitse palvelu
                         </option>
-                        <option value="Tietokoneen ylläpito"
-                            data-i18n="option1">Tietokoneen ylläpito</option>
-                        <option value="Tietokoneen asennus"
-                            data-i18n="option2">Tietokoneen asennus</option>
-                        <option value="Vianetsintä"
-                            data-i18n="option3">Vianetsintä</option>
-                        <option value="Muu" data-i18n="option4">Muu</option>
+
+                        <option value="Tietokoneen ylläpito" data-i18n="option1">
+                            Tietokoneen ylläpito
+                        </option>
+
+                        <option value="Tietokoneen asennus" data-i18n="option2">
+                            Tietokoneen asennus
+                        </option>
+
+                        <option value="Vianetsintä" data-i18n="option3">
+                            Vianetsintä
+                        </option>
+
+                        <option value="Muu" data-i18n="option4">
+                            Muu
+                        </option>
+
                     </select>
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="device" data-i18n="deviceLabel">
                         Tietokone tai laite
                     </label>
-                    <input type="text" id="device" name="device"
+
+                    <input
+                        type="text"
+                        id="device"
+                        name="device"
                         placeholder="Esimerkiksi: HP laptop, desktop PC..."
-                        data-i18n-placeholder="devicePlaceholder">
+                        data-i18n-placeholder="devicePlaceholder"
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="message" data-i18n="messageLabel">
                         Kuvaile ongelmaasi
                     </label>
-                    <textarea id="message" name="message"
+
+                    <textarea
+                        id="message"
+                        name="message"
                         placeholder="Kuvaile ongelmaasi..."
                         data-i18n-placeholder="messagePlaceholder"
-                        required></textarea>
+                        required
+                    ></textarea>
+
                 </div>
 
                 <button type="submit" class="button" data-i18n="submitButton">
@@ -525,75 +989,142 @@
                 <p id="form-message" role="status" aria-live="polite"></p>
 
             </form>
+
         </div>
     </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
     <div class="container">
+
         <p>
             &copy; <span id="year"></span> TechCare.
-            <span data-i18n="copyright">Kaikki oikeudet pidätetään.</span>
+            <span data-i18n="copyright">
+                Kaikki oikeudet pidätetään.
+            </span>
         </p>
+
     </div>
 </footer>
 
 <script>
+
+    // LANGUAGE TRANSLATIONS
+
     const translations = {
+
         fi: {
+
             navHome: "Koti",
             navServices: "Palvelut",
+            navGallery: "Galleria",
             navAbout: "Tietoja",
             navContact: "Yhteystiedot",
 
             heroTitle: "Ammattimaiset tietokonepalvelut",
+
             heroDescription: "Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita, joiden avulla tekniikka voi toimia sujuvasti.",
+
             heroButton: "Ota yhteyttä",
 
             servicesTitle: "Palvelumme",
+
             servicesDescription: "Tietokoneen ylläpidosta uusiin asennuksiin, autamme sinua teknologian tarpeissasi.",
 
             service1Title: "Tietokoneen ylläpito",
+
             service1Description: "Tietokoneiden puhdistus, suorituskyvyn parannukset, ohjelmistopäivitykset ja yleinen ylläpito tietokoneen pitämiseksi kunnossa.",
 
             service2Title: "Tietokoneen asennus",
+
             service2Description: "Käyttöjärjestelmän asennus, tietokoneen asetukset, ajureiden asennus ja uusien tietokoneiden määritys.",
 
             service3Title: "Vianetsintä",
+
             service3Description: "Hitauden poistaminen, ohjelmistoviat, yhteysvirheet, laitteistoviat ja muut tekniset ongelmat.",
 
+            // GALLERY FINNISH
+
+            galleryTitle: "Tietokoneen asennus käytännössä",
+
+            galleryDescription: "Tutustu tietokoneiden kokoamiseen, komponenttien asentamiseen ja valmiisiin tietokoneisiin.",
+
+            photoCredit: "Kuva:",
+
+            photo1Title: "RAM-muistin asentaminen",
+            photo1Description: "RAM-muistin asentaminen emolevylle.",
+            photo1Alt: "RAM-muistimoduulia asennetaan tietokoneen emolevylle.",
+
+            photo2Title: "Tietokoneen komponentit",
+            photo2Description: "Emolevy, prosessori ja muut asennettavat osat.",
+            photo2Alt: "Tietokoneen komponentit valmiina kokoamista varten.",
+
+            photo3Title: "Tietokoneen sisäosat",
+            photo3Description: "Avoin tietokonekotelo ja emolevyn komponentit.",
+            photo3Alt: "Avoimen pöytätietokoneen sisäosat ja kaapelointi.",
+
+            photo4Title: "Emolevy ja kaapelointi",
+            photo4Description: "Prosessorin jäähdytys ja tietokoneen sisäinen kaapelointi.",
+            photo4Alt: "Pöytätietokoneen sisällä näkyvät emolevy, prosessorin jäähdytin ja kaapelit.",
+
+            photo5Title: "Valmis pöytätietokone",
+            photo5Description: "Valmis tietokone komponenttien asentamisen jälkeen.",
+            photo5Alt: "Valmis koottu pöytätietokone.",
+
+            galleryNote: "Kuvien alkuperäiset lähteet ja käyttöoikeudet löytyvät kuvaajakohtaisista linkeistä.",
+
+            // ABOUT
+
             aboutTitle: "Tietoa TechCaresta",
+
             aboutDescription: "TechCare on tietokonepalveluihin keskittyvä palvelu, joka auttaa yksityishenkilöitä ja yrityksiä päivittäisissä teknologian tarpeissa. Tarvitsetpa apua uuden tietokoneen asennuksessa, olemassa olevan laitteen ylläpidossa tai teknisen ongelman ratkaisemisessa, olemme täällä auttamassa. Tavoitteenamme on tehdä tietokonepalveluista yksinkertaisia, luotettavia ja helposti saatavilla olevia.",
 
+            // CONTACT
+
             contactTitle: "Ota yhteyttä",
+
             contactDescription: "Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa? Täytä alla oleva lomake ja kerro meille, mitä tarvitset.",
+
             contactInfoTitle: "Ota yhteyttä",
+
             contactInfoDescription: "Lähetä meille viesti, joka kuvaa tietokoneesi ongelmaa tai etsimääsi palvelua.",
 
             phone1Label: "Puhelinnumero 1:",
             phone2Label: "Puhelinnumero 2:",
+
             availabilityLabel: "Palvelun saatavuus:",
             availabilityText: "Ajanvarauksella.",
 
             nameLabel: "Nimesi",
             namePlaceholder: "Anna nimesi",
+
             emailLabel: "Sähköpostisi",
             emailPlaceholder: "Anna sähköpostiosoitteesi",
+
             serviceLabel: "Mitä palvelua tarvitset?",
             selectService: "Valitse palvelu",
+
             option1: "Tietokoneen ylläpito",
             option2: "Tietokoneen asennus",
             option3: "Vianetsintä",
             option4: "Muu",
+
             deviceLabel: "Tietokone tai laite",
             devicePlaceholder: "Esimerkiksi: HP kannettava, pöytätietokone...",
+
             messageLabel: "Kuvaile ongelmaasi",
             messagePlaceholder: "Kuvaile ongelmaasi...",
+
             submitButton: "Lähetä viesti",
+
             copyright: "Kaikki oikeudet pidätetään.",
 
             formError: "Ole hyvä ja täytä kaikki pakolliset kentät.",
+
             formOpening: "Avataan sähköpostisovellustasi...",
+
             emailSubject: "Uusi tietokonepalvelukysely",
             emailName: "Nimi",
             emailAddress: "Sähköposti",
@@ -601,62 +1132,119 @@
             emailDevice: "Laite",
             emailMessage: "Viesti",
             emailUnknown: "Ei määritelty"
+
         },
 
         en: {
+
             navHome: "Home",
             navServices: "Services",
+            navGallery: "Gallery",
             navAbout: "About",
             navContact: "Contact",
 
             heroTitle: "Professional Computer Services",
+
             heroDescription: "Need help with your computer? We provide reliable computer maintenance, troubleshooting and installation services to keep your technology running smoothly.",
+
             heroButton: "Contact Us",
 
             servicesTitle: "Our Services",
+
             servicesDescription: "From computer maintenance to new installations, we are here to help with your technology needs.",
 
             service1Title: "Computer Maintenance",
+
             service1Description: "Computer cleaning, performance improvements, software updates and general maintenance to keep your computer running properly.",
 
             service2Title: "Computer Installation",
+
             service2Description: "Operating system installation, computer setup, driver installation and configuration for new computers.",
 
             service3Title: "Troubleshooting",
+
             service3Description: "Fixing slow performance, software errors, connection problems, hardware faults and other technical issues.",
 
+            // GALLERY ENGLISH
+
+            galleryTitle: "Computer Installation in Practice",
+
+            galleryDescription: "Explore computer assembly, component installation and completed desktop computers.",
+
+            photoCredit: "Photo:",
+
+            photo1Title: "RAM Installation",
+            photo1Description: "Installing a RAM module on a computer motherboard.",
+            photo1Alt: "A RAM module being positioned above a computer motherboard.",
+
+            photo2Title: "Computer Components",
+            photo2Description: "A motherboard, processor and other components prepared for assembly.",
+            photo2Alt: "Computer components prepared for assembly.",
+
+            photo3Title: "Inside a Computer",
+            photo3Description: "An open computer case showing the motherboard and internal components.",
+            photo3Alt: "Inside of an open desktop computer showing its motherboard and cables.",
+
+            photo4Title: "Motherboard and Cabling",
+            photo4Description: "CPU cooling and internal computer cable management.",
+            photo4Alt: "A desktop computer interior showing its motherboard, CPU cooler and cables.",
+
+            photo5Title: "Completed Desktop Computer",
+            photo5Description: "A finished computer after the components have been assembled.",
+            photo5Alt: "A completed assembled desktop computer.",
+
+            galleryNote: "Original image sources and usage licences are available through the photographer and licence links.",
+
+            // ABOUT
+
             aboutTitle: "About TechCare",
+
             aboutDescription: "TechCare is a computer service provider focused on helping individuals and businesses with their everyday technology needs. Whether you need help setting up a new computer, maintaining an existing device or solving a technical problem, we are here to help. Our goal is to make computer maintenance and installation simple, reliable and accessible.",
 
+            // CONTACT
+
             contactTitle: "Contact Us",
+
             contactDescription: "Have a question or need help with your computer? Fill out the form below and tell us what you need.",
+
             contactInfoTitle: "Get in Touch",
+
             contactInfoDescription: "Send us a message describing your computer problem or the service you are looking for.",
 
             phone1Label: "Phone Number 1:",
             phone2Label: "Phone Number 2:",
+
             availabilityLabel: "Service Availability:",
             availabilityText: "By appointment only.",
 
             nameLabel: "Your Name",
             namePlaceholder: "Enter your name",
+
             emailLabel: "Your Email",
             emailPlaceholder: "Enter your email address",
+
             serviceLabel: "What service do you need?",
             selectService: "Select a service",
+
             option1: "Computer Maintenance",
             option2: "Computer Installation",
             option3: "Troubleshooting",
             option4: "Other",
+
             deviceLabel: "Computer or Device",
             devicePlaceholder: "For example: HP laptop, desktop PC...",
+
             messageLabel: "Describe Your Problem",
             messagePlaceholder: "Describe your problem...",
+
             submitButton: "Send Message",
+
             copyright: "All rights reserved.",
 
             formError: "Please fill in all required fields.",
+
             formOpening: "Opening your email application...",
+
             emailSubject: "New Computer Service Inquiry",
             emailName: "Name",
             emailAddress: "Email",
@@ -664,38 +1252,70 @@
             emailDevice: "Device",
             emailMessage: "Message",
             emailUnknown: "Not specified"
+
         }
+
     };
+
+    // CURRENT LANGUAGE
 
     let currentLanguage = "fi";
 
+
+    // CHANGE WEBSITE LANGUAGE
+
     function changeLanguage(language) {
+
         if (!translations[language]) return;
 
         currentLanguage = language;
+
         const text = translations[language];
 
         document.documentElement.lang = language;
 
-        // Translate all regular text
+
+        // Translate regular text
+
         document.querySelectorAll("[data-i18n]").forEach(element => {
+
             const key = element.dataset.i18n;
 
             if (text[key]) {
                 element.textContent = text[key];
             }
+
         });
 
+
+        // Translate image alternative text
+
+        document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+
+            const key = element.dataset.i18nAlt;
+
+            if (text[key]) {
+                element.alt = text[key];
+            }
+
+        });
+
+
         // Translate placeholders
+
         document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
             const key = element.dataset.i18nPlaceholder;
 
             if (text[key]) {
                 element.placeholder = text[key];
             }
+
         });
 
-        // Update language button appearance
+
+        // Update language buttons
+
         document.getElementById("fiButton").classList.toggle(
             "active", language === "fi"
         );
@@ -712,82 +1332,156 @@
             "aria-pressed", language === "en"
         );
 
+
         // Update browser tab title
+
         document.title = language === "fi"
             ? "TechCare | Tietokonepalvelut"
             : "TechCare | Computer Services";
 
-        // Clear previous form messages
+
+        // Clear old form messages
+
         document.getElementById("form-message").textContent = "";
 
+
         // Remember selected language
+
         try {
+
             localStorage.setItem("techcare-language", language);
+
         } catch (error) {
+
             // Language selection still works without localStorage.
+
         }
+
     }
 
-    // Load saved language preference
+
+    // UPDATE COPYRIGHT YEAR
+
     document.getElementById("year").textContent =
         new Date().getFullYear();
 
+
+    // LOAD SAVED LANGUAGE
+
     try {
+
         const savedLanguage = localStorage.getItem("techcare-language");
 
         if (savedLanguage && translations[savedLanguage]) {
+
             changeLanguage(savedLanguage);
+
         }
+
     } catch (error) {
+
         // Default language remains Finnish.
+
     }
 
-    // Contact form functionality
+
+    // CONTACT FORM FUNCTIONALITY
+
     document.getElementById("contactForm").addEventListener(
-        "submit", function(event) {
+        "submit",
+        function(event) {
+
             event.preventDefault();
 
             const text = translations[currentLanguage];
 
-            const name = document.getElementById("name").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const service = document.getElementById("service").value;
-            const device = document.getElementById("device").value.trim();
-            const message = document.getElementById("message").value.trim();
 
-            if (!name || !email || !service || !message) {
+            // Get form information
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const serviceOption =
+                document.getElementById("service").selectedOptions[0];
+
+            const serviceKey =
+                serviceOption.dataset.i18n;
+
+            const service =
+                text[serviceKey] || serviceOption.value;
+
+            const device =
+                document.getElementById("device").value.trim();
+
+            const message =
+                document.getElementById("message").value.trim();
+
+
+            // Validate required fields
+
+            if (!name || !email || !serviceOption.value || !message) {
+
                 document.getElementById("form-message").textContent =
                     text.formError;
+
                 return;
+
             }
+
+
+            // Business email addresses
 
             const businessEmail =
                 "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
+
+
+            // Email subject
 
             const subject = encodeURIComponent(
                 text.emailSubject + " - " + service
             );
 
+
+            // Email message
+
             const body = encodeURIComponent(
+
                 text.emailName + ": " + name + "\n" +
+
                 text.emailAddress + ": " + email + "\n" +
+
                 text.emailService + ": " + service + "\n" +
+
                 text.emailDevice + ": " +
                 (device || text.emailUnknown) + "\n\n" +
+
                 text.emailMessage + ":\n" + message
+
             );
+
+
+            // Create email link
 
             const mailtoLink =
                 "mailto:" + businessEmail +
                 "?subject=" + subject +
                 "&body=" + body;
 
+
             document.getElementById("form-message").textContent =
                 text.formOpening;
 
+
+            // Open email application
+
             window.location.href = mailtoLink;
+
         }
     );
+
 </script>
 
 </body>
