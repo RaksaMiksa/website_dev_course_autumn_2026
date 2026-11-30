@@ -538,19 +538,15 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
-        // Automatically update the copyright year
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-        // Contact form functionality
         document.getElementById("contactForm").addEventListener(
             "submit",
             function(event) {
                 event.preventDefault();
 
-                // Updated business email address
                 const businessEmail = "autohuoltopaivassa@gmail.com";
 
                 const name = document.getElementById("name").value.trim();
