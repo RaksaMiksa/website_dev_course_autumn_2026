@@ -192,6 +192,14 @@
 
         .contact-info a {
             color: #0284c7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            display: block;
+            visibility: visible;
+            opacity: 1;
         }
 
         .contact-form {
@@ -287,18 +295,6 @@
             .section-title {
                 font-size: 27px;
             }
-        }
-
-        .contact-info {
-            display: block;
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .contact-info a {
-            color: #0284c7;
-            text-decoration: none;
-            font-weight: bold;
         }
     </style>
 </head>
@@ -429,14 +425,28 @@
                     </p>
 
                     <p>
-                        <strong>Email:</strong><br>
+                        <strong>Email 1:</strong><br>
+                        <a href="mailto:lievonenmiko@gmail.com">
+                            lievonenmiko@gmail.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Email 2:</strong><br>
                         <a href="mailto:autohuoltopaivassa@gmail.com">
                             autohuoltopaivassa@gmail.com
                         </a>
                     </p>
 
                     <p>
-                        <strong>Phone:</strong><br>
+                        <strong>Phone number 1:</strong><br>
+                        <a href="tel:+358456075039">
+                            045 607 5039
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Phone number 2:</strong><br>
                         <a href="tel:+358449893422">
                             044 989 3422
                         </a>
@@ -547,7 +557,8 @@
             function(event) {
                 event.preventDefault();
 
-                const businessEmail = "autohuoltopaivassa@gmail.com";
+                const businessEmail =
+                    "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
 
                 const name = document.getElementById("name").value.trim();
                 const email = document.getElementById("email").value.trim();
