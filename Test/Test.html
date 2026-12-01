@@ -1490,6 +1490,9 @@
 
             const email =
                 document.getElementById("email").value.trim();
+            
+            const phone =
+                document.getElementById("phone").value.trim();
 
             const serviceOption =
                 document.getElementById("service").selectedOptions[0];
@@ -1527,6 +1530,9 @@
                 text.emailName + ": " + name + "\n" +
 
                 text.emailAddress + ": " + email + "\n" +
+
+                text.customerPhoneLabel + ": " +
+                (phone || text.emailUnknown) + "\n" +
 
                 text.emailService + ": " + service + "\n" +
 
