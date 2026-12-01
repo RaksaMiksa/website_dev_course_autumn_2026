@@ -1,0 +1,6 @@
+.language-buttons button img {
+    width: 26px;
+    height: 18px;
+    object-fit: cover;
+    display: block;
+}
