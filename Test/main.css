@@ -1,29 +1,28 @@
-.language-buttons {
-    display: flex;
-    align-items: center;
-    gap: clamp(5px, 0.8vw, 10px);
-}
-
-.language-buttons button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
-}
-
-.language-buttons button img {
-    width: clamp(16px, 1.8vw, 24px);
-    height: clamp(11px, 1.3vw, 16px);
-    object-fit: contain;
-    display: block;
-}
-
+/* Default: Desktop and laptop */
 #fiButton img,
 #usButton img,
 #seButton img {
-    width: clamp(14px, 1.5vw, 20px) !important;
+    width: 24px !important;
     height: auto !important;
-    max-width: 20px !important;
-    object-fit: contain;
+    max-width: none !important;
     display: block;
+    object-fit: contain;
+}
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+    #fiButton img,
+    #usButton img,
+    #seButton img {
+        width: 20px !important;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 600px) {
+    #fiButton img,
+    #usButton img,
+    #seButton img {
+        width: 16px !important;
+    }
 }
