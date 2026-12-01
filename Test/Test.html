@@ -71,26 +71,64 @@
 
         .nav-links a:hover { color: #38bdf8; }
 
-        .language-selector {
+        /* Language buttons and responsive flag images */
+        .language-buttons {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
 
-        .language-selector button {
+        .language-buttons button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: transparent;
             border: 2px solid transparent;
             border-radius: 6px;
-            padding: 5px 8px;
+            padding: 4px 6px;
+            min-width: 34px;
+            min-height: 34px;
             cursor: pointer;
-            font-size: 23px;
             transition: 0.3s;
         }
 
-        .language-selector button:hover,
-        .language-selector button.active {
+        .language-buttons button img {
+            display: block;
+            width: 22px !important;
+            height: auto !important;
+            max-width: none !important;
+            object-fit: contain;
+        }
+
+        .language-buttons button:hover,
+        .language-buttons button.active {
             border-color: #38bdf8;
             background: rgba(56, 189, 248, 0.15);
+        }
+
+        /* Smaller flags on tablets */
+        @media screen and (max-width: 900px) {
+            .language-buttons button img {
+                width: 19px !important;
+            }
+        }
+
+        /* Smallest flags on mobile phones */
+        @media screen and (max-width: 600px) {
+            .language-buttons {
+                gap: 5px;
+            }
+
+            .language-buttons button {
+                min-width: 30px;
+                min-height: 30px;
+                padding: 3px 4px;
+            }
+
+            .language-buttons button img {
+                width: 16px !important;
+            }
         }
 
         .hero {
