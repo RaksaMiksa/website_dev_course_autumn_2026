@@ -177,8 +177,6 @@
 
         .service-card p { color: #64748b; }
 
-        /* COMPUTER INSTALLATION IMAGE GALLERY */
-
         .installation-gallery {
             background: #eaf2fb;
         }
@@ -261,8 +259,6 @@
             margin-top: 30px;
         }
 
-        /* ABOUT */
-
         .about { background: white; }
 
         .about-content {
@@ -275,8 +271,6 @@
             color: #475569;
             font-size: 17px;
         }
-
-        /* CONTACT */
 
         .contact-section { background: white; }
 
@@ -353,8 +347,6 @@
             font-weight: bold;
         }
 
-        /* FOOTER */
-
         footer {
             background: #101c35;
             color: #cbd5e1;
@@ -363,8 +355,6 @@
         }
 
         footer p { font-size: 14px; }
-
-        /* MOBILE RESPONSIVENESS */
 
         @media (max-width: 900px) {
             .gallery-grid {
@@ -413,8 +403,6 @@
 
 <body>
 
-<!-- HEADER -->
-
 <header>
     <div class="container">
         <nav>
@@ -453,8 +441,6 @@
     </div>
 </header>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
     <div class="container">
 
@@ -474,8 +460,6 @@
 
     </div>
 </section>
-
-<!-- SERVICES -->
 
 <section id="services">
     <div class="container">
@@ -535,8 +519,6 @@
     </div>
 </section>
 
-<!-- COMPUTER INSTALLATION IMAGE GALLERY -->
-
 <section class="installation-gallery" id="installation-gallery">
     <div class="container">
 
@@ -550,8 +532,6 @@
         </p>
 
         <div class="gallery-grid">
-
-            <!-- IMAGE 1: RAM INSTALLATION -->
 
             <figure class="gallery-card">
 
@@ -595,8 +575,6 @@
                 </figcaption>
             </figure>
 
-            <!-- IMAGE 2: COMPUTER COMPONENTS -->
-
             <figure class="gallery-card">
 
                 <a class="gallery-image-link"
@@ -638,8 +616,6 @@
 
                 </figcaption>
             </figure>
-
-            <!-- IMAGE 3: OPEN COMPUTER CASE -->
 
             <figure class="gallery-card">
 
@@ -683,8 +659,6 @@
                 </figcaption>
             </figure>
 
-            <!-- IMAGE 4: INTERNAL COMPONENTS AND CABLING -->
-
             <figure class="gallery-card">
 
                 <a class="gallery-image-link"
@@ -726,8 +700,6 @@
 
                 </figcaption>
             </figure>
-
-            <!-- IMAGE 5: FINISHED COMPUTER -->
 
             <figure class="gallery-card">
 
@@ -781,8 +753,6 @@
     </div>
 </section>
 
-<!-- ABOUT -->
-
 <section class="about" id="about">
     <div class="container">
 
@@ -806,8 +776,6 @@
         </div>
     </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="contact-section" id="contact">
     <div class="container">
@@ -879,8 +847,6 @@
                 </p>
 
             </div>
-
-            <!-- CONTACT FORM -->
 
             <form class="contact-form" id="contactForm">
 
@@ -994,8 +960,6 @@
     </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
     <div class="container">
 
@@ -1010,8 +974,6 @@
 </footer>
 
 <script>
-
-    // LANGUAGE TRANSLATIONS
 
     const translations = {
 
@@ -1044,8 +1006,6 @@
             service3Title: "Vianetsintä",
 
             service3Description: "Hitauden poistaminen, ohjelmistoviat, yhteysvirheet, laitteistoviat ja muut tekniset ongelmat.",
-
-            // GALLERY FINNISH
 
             galleryTitle: "Tietokoneen asennus käytännössä",
 
@@ -1165,8 +1125,6 @@
 
             service3Description: "Fixing slow performance, software errors, connection problems, hardware faults and other technical issues.",
 
-            // GALLERY ENGLISH
-
             galleryTitle: "Computer Installation in Practice",
 
             galleryDescription: "Explore computer assembly, component installation and completed desktop computers.",
@@ -1195,13 +1153,9 @@
 
             galleryNote: "Original image sources and usage licences are available through the photographer and licence links.",
 
-            // ABOUT
-
             aboutTitle: "About TechCare",
 
             aboutDescription: "TechCare is a computer service provider focused on helping individuals and businesses with their everyday technology needs. Whether you need help setting up a new computer, maintaining an existing device or solving a technical problem, we are here to help. Our goal is to make computer maintenance and installation simple, reliable and accessible.",
-
-            // CONTACT
 
             contactTitle: "Contact Us",
 
@@ -1257,12 +1211,7 @@
 
     };
 
-    // CURRENT LANGUAGE
-
     let currentLanguage = "fi";
-
-
-    // CHANGE WEBSITE LANGUAGE
 
     function changeLanguage(language) {
 
@@ -1274,9 +1223,6 @@
 
         document.documentElement.lang = language;
 
-
-        // Translate regular text
-
         document.querySelectorAll("[data-i18n]").forEach(element => {
 
             const key = element.dataset.i18n;
@@ -1286,9 +1232,6 @@
             }
 
         });
-
-
-        // Translate image alternative text
 
         document.querySelectorAll("[data-i18n-alt]").forEach(element => {
 
@@ -1300,9 +1243,6 @@
 
         });
 
-
-        // Translate placeholders
-
         document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
 
             const key = element.dataset.i18nPlaceholder;
@@ -1312,9 +1252,6 @@
             }
 
         });
-
-
-        // Update language buttons
 
         document.getElementById("fiButton").classList.toggle(
             "active", language === "fi"
@@ -1332,20 +1269,11 @@
             "aria-pressed", language === "en"
         );
 
-
-        // Update browser tab title
-
         document.title = language === "fi"
             ? "TechCare | Tietokonepalvelut"
             : "TechCare | Computer Services";
 
-
-        // Clear old form messages
-
         document.getElementById("form-message").textContent = "";
-
-
-        // Remember selected language
 
         try {
 
@@ -1353,20 +1281,12 @@
 
         } catch (error) {
 
-            // Language selection still works without localStorage.
-
         }
 
     }
 
-
-    // UPDATE COPYRIGHT YEAR
-
     document.getElementById("year").textContent =
         new Date().getFullYear();
-
-
-    // LOAD SAVED LANGUAGE
 
     try {
 
@@ -1380,12 +1300,7 @@
 
     } catch (error) {
 
-        // Default language remains Finnish.
-
     }
-
-
-    // CONTACT FORM FUNCTIONALITY
 
     document.getElementById("contactForm").addEventListener(
         "submit",
@@ -1394,9 +1309,6 @@
             event.preventDefault();
 
             const text = translations[currentLanguage];
-
-
-            // Get form information
 
             const name =
                 document.getElementById("name").value.trim();
@@ -1419,9 +1331,6 @@
             const message =
                 document.getElementById("message").value.trim();
 
-
-            // Validate required fields
-
             if (!name || !email || !serviceOption.value || !message) {
 
                 document.getElementById("form-message").textContent =
@@ -1431,21 +1340,12 @@
 
             }
 
-
-            // Business email addresses
-
             const businessEmail =
                 "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
-
-
-            // Email subject
 
             const subject = encodeURIComponent(
                 text.emailSubject + " - " + service
             );
-
-
-            // Email message
 
             const body = encodeURIComponent(
 
@@ -1462,9 +1362,6 @@
 
             );
 
-
-            // Create email link
-
             const mailtoLink =
                 "mailto:" + businessEmail +
                 "?subject=" + subject +
@@ -1473,9 +1370,6 @@
 
             document.getElementById("form-message").textContent =
                 text.formOpening;
-
-
-            // Open email application
 
             window.location.href = mailtoLink;
 
