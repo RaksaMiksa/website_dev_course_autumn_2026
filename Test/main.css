@@ -1,7 +1,19 @@
+.language-buttons {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 12px);
+}
+
+.language-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
 .language-buttons button img {
+    display: block;
     width: clamp(22px, 2.5vw, 32px);
     height: auto;
-    aspect-ratio: 3 / 2;
     object-fit: contain;
-    display: block;
 }
