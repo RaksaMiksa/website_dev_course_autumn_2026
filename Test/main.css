@@ -17,3 +17,13 @@
     object-fit: contain;
     display: block;
 }
+
+#fiButton img,
+#usButton img,
+#seButton img {
+    width: clamp(14px, 1.5vw, 20px) !important;
+    height: auto !important;
+    max-width: 20px !important;
+    object-fit: contain;
+    display: block;
+}
