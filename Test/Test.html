@@ -298,6 +298,41 @@
 
         .about { background: white; }
 
+        /* SERVICE AREAS */
+        .service-areas { background: #eaf2fb; }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .area-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .area-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .area-card h3 {
+            color: #101c35;
+            font-size: 19px;
+        }
+
         .about-content {
             max-width: 800px;
             margin: auto;
@@ -397,6 +432,10 @@
             .gallery-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .area-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
@@ -427,7 +466,8 @@
         }
 
         @media (max-width: 520px) {
-            .gallery-grid {
+            .gallery-grid,
+            .area-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -475,6 +515,7 @@
                     <li><a href="#services" data-i18n="navServices">Palvelut</a></li>
                     <li><a href="#installation-gallery" data-i18n="navGallery">Galleria</a></li>
                     <li><a href="#about" data-i18n="navAbout">Tietoja</a></li>
+                    <li><a href="#service-areas" data-i18n="navAreas">Toiminta-alueet</a></li>
                     <li><a href="#contact" data-i18n="navContact">Yhteystiedot</a></li>
                 </ul>
 
@@ -833,6 +874,42 @@
     </div>
 </section>
 
+<section class="service-areas" id="service-areas">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="serviceAreasTitle">
+            Toiminta-alueemme
+        </h2>
+
+        <p class="section-description" data-i18n="serviceAreasDescription">
+            TechCare tarjoaa tietokoneiden huolto-, asennus- ja vianetsintäpalveluita seuraavilla alueilla.
+        </p>
+
+        <div class="area-grid">
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Espoo</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Helsinki</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Vantaa</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Kauniainen</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 <section class="contact-section" id="contact">
     <div class="container">
 
@@ -1056,6 +1133,7 @@
             navServices: "Palvelut",
             navGallery: "Galleria",
             navAbout: "Tietoja",
+            navAreas: "Toiminta-alueet",
             navContact: "Ota yhteyttä",
 
             heroTitle: "Ammattimaiset tietokonepalvelut",
@@ -1111,6 +1189,9 @@
             aboutTitle: "Tietoa TechCaresta",
 
             aboutDescription: "TechCare on tietokonepalveluihin keskittyvä palvelu, joka auttaa yksityishenkilöitä ja yrityksiä päivittäisissä teknologian tarpeissa. Tarvitsetpa apua uuden tietokoneen asennuksessa, olemassa olevan laitteen ylläpidossa tai teknisen ongelman ratkaisemisessa, olemme täällä auttamassa. Tavoitteenamme on tehdä tietokonepalveluista yksinkertaisia, luotettavia ja helposti saatavilla olevia.",
+
+            serviceAreasTitle: "Toiminta-alueemme",
+            serviceAreasDescription: "TechCare tarjoaa tietokoneiden huolto-, asennus- ja vianetsintäpalveluita seuraavilla alueilla.",
 
             contactTitle: "Ota yhteyttä",
 
@@ -1172,6 +1253,7 @@
             navServices: "Services",
             navGallery: "Gallery",
             navAbout: "About",
+            navAreas: "Service Areas",
             navContact: "Contact us",
 
             heroTitle: "Professional Computer Services",
@@ -1227,6 +1309,9 @@
             aboutTitle: "About TechCare",
 
             aboutDescription: "TechCare is a computer service provider focused on helping individuals and businesses with their everyday technology needs. Whether you need help setting up a new computer, maintaining an existing device or solving a technical problem, we are here to help. Our goal is to make computer maintenance and installation simple, reliable and accessible.",
+
+            serviceAreasTitle: "Our Service Areas",
+            serviceAreasDescription: "TechCare provides computer maintenance, installation and troubleshooting services in the following areas.",
 
             contactTitle: "Contact Us",
 
@@ -1288,6 +1373,7 @@
             navServices: "Tjänster",
             navGallery: "Galleri",
             navAbout: "Om oss",
+            navAreas: "Serviceområden",
             navContact: "Kontakta oss",
 
             heroTitle: "Professionella datortjänster",
@@ -1343,6 +1429,9 @@
             aboutTitle: "Om TechCare",
             
             aboutDescription: "TechCare är en datorserviceleverantör som fokuserar på att hjälpa individer och företag med deras dagliga tekniska behov. Oavsett om du behöver hjälp med att ställa in en ny dator, underhålla en befintlig enhet eller lösa ett tekniskt problem, är vi här för att hjälpa till. Vårt mål är att göra datorunderhåll och installation enkelt, pålitligt och tillgängligt.",
+
+            serviceAreasTitle: "Våra serviceområden",
+            serviceAreasDescription: "TechCare erbjuder tjänster för datorunderhåll, installation och felsökning i följande områden.",
 
             contactTitle: "Kontakta oss",
             
@@ -1431,16 +1520,24 @@
             "active", language === "fi"
         );
 
-        document.getElementById("enButton").classList.toggle(
+        document.getElementById("usButton").classList.toggle(
             "active", language === "en"
+        );
+
+        document.getElementById("seButton").classList.toggle(
+            "active", language === "sv"
         );
 
         document.getElementById("fiButton").setAttribute(
             "aria-pressed", language === "fi"
         );
 
-        document.getElementById("enButton").setAttribute(
+        document.getElementById("usButton").setAttribute(
             "aria-pressed", language === "en"
+        );
+
+        document.getElementById("seButton").setAttribute(
+            "aria-pressed", language === "sv"
         );
 
         document.title = language === "fi"
