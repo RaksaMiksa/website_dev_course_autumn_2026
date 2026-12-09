@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-WEBSITE-URL/sitemap.xml
+Sitemap: https://raksamiksa.github.io/website_dev_course_autumn_2026/Test/Test.html/sitemap.xml
