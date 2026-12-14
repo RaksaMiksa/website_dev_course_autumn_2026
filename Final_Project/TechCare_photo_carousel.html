@@ -553,6 +553,16 @@
                 gap: 12px;
             }
         }
+
+        /* Independent PC building gallery - not part of the carousel */
+        .build-process-gallery { background: #f5f7fb; }
+        .build-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
+        .build-process-card { background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06); overflow: hidden; }
+        .build-process-card img { display: block; width: 100%; height: 230px; object-fit: contain; background: #e2e8f0; border-radius: 8px; }
+        .build-process-card h3 { color: #101c35; font-size: 18px; margin: 15px 0 8px; }
+        .build-process-card p { color: #64748b; font-size: 14px; margin-bottom: 12px; }
+        @media (max-width: 900px) { .build-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 520px) { .build-process-grid { grid-template-columns: 1fr; } }
     </style>
 
 <link rel="stylesheet" href="TechCare_responsive_flags.css">
@@ -709,74 +719,99 @@
 
         <div class="gallery-carousel" id="photoCarousel" aria-live="polite">
 
-            <!-- Photo 1: Laptop Repair — CC BY 4.0 -->
+            <!-- Photo 1: Empty computer case — CC0 1.0 -->
             <figure class="gallery-card carousel-slide active">
                 <a class="gallery-image-link"
-                    href="https://commons.wikimedia.org/wiki/File:Laptop_Repair.jpg"
+                    href="https://commons.wikimedia.org/wiki/File:AT_Case.jpg"
                     target="_blank" rel="noopener noreferrer">
                     <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laptop_Repair.jpg/960px-Laptop_Repair.jpg"
-                        alt="A laptop being serviced with its internal components exposed"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/AT_Case.jpg/960px-AT_Case.jpg"
+                        alt="A new, empty computer case before components are installed"
                         data-i18n-alt="photo1Alt"
                         loading="lazy">
                 </a>
                 <figcaption>
-                    <h3 data-i18n="photo1Title">Kannettavan tietokoneen huolto</h3>
-                    <p data-i18n="photo1Description">Kannettavan tietokoneen sisäosien tarkastus ja huolto.</p>
+                    <h3 data-i18n="photo1Title">Tyhjä tietokonekotelo</h3>
+                    <p data-i18n="photo1Description">Uusi tietokonekotelo ennen komponenttien asentamista.</p>
                     <small class="photo-credit">
                         <span data-i18n="photoCredit">Kuva:</span>
-                        <a href="https://commons.wikimedia.org/wiki/File:Laptop_Repair.jpg"
-                            target="_blank" rel="noopener noreferrer">Augustin Wafflart</a>
+                        <a href="https://commons.wikimedia.org/wiki/File:AT_Case.jpg"
+                            target="_blank" rel="noopener noreferrer">Nicolasfoster</a>
                         ·
-                        <a href="https://creativecommons.org/licenses/by/4.0/"
-                            target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+                            target="_blank" rel="noopener noreferrer">CC0 1.0</a>
                     </small>
                 </figcaption>
             </figure>
 
-            <!-- Photo 2: Disassembled laptop — CC BY-SA 4.0 -->
+            <!-- Photo 2: Standalone motherboard — CC0 1.0 -->
             <figure class="gallery-card carousel-slide">
                 <a class="gallery-image-link"
-                    href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg"
+                    href="https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
                     target="_blank" rel="noopener noreferrer">
                     <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Disassembled_laptop.jpg/960px-Disassembled_laptop.jpg"
-                        alt="A disassembled laptop with its internal parts laid out"
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Computer_Motherboard_Closeup.jpg/960px-Computer_Motherboard_Closeup.jpg"
+                        alt="A computer motherboard shown separately before installation"
                         data-i18n-alt="photo2Alt"
                         loading="lazy">
                 </a>
                 <figcaption>
-                    <h3 data-i18n="photo2Title">Purettu kannettava tietokone</h3>
-                    <p data-i18n="photo2Description">Kannettavan tietokoneen osat näkyvissä huoltoa ja korjausta varten.</p>
+                    <h3 data-i18n="photo2Title">Emolevy</h3>
+                    <p data-i18n="photo2Description">Tietokoneen emolevy ennen sen asentamista koteloon.</p>
                     <small class="photo-credit">
                         <span data-i18n="photoCredit">Kuva:</span>
-                        <a href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg"
-                            target="_blank" rel="noopener noreferrer">Tulumnes</a>
+                        <a href="https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg"
+                            target="_blank" rel="noopener noreferrer">Lenharth Systems</a>
                         ·
-                        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                            target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+                            target="_blank" rel="noopener noreferrer">CC0 1.0</a>
                     </small>
                 </figcaption>
             </figure>
 
-            <!-- Photo 3: Computer repair in progress — CC BY-SA 4.0 -->
+            <!-- Photo 3: Motherboard fitted into case — CC BY 2.0 -->
             <figure class="gallery-card carousel-slide">
                 <a class="gallery-image-link"
-                    href="https://commons.wikimedia.org/wiki/File:Computer_repair_in_progress.jpg"
+                    href="https://commons.wikimedia.org/wiki/File:Motherboard_fitted.jpg"
                     target="_blank" rel="noopener noreferrer">
                     <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Computer_repair_in_progress.jpg/1280px-Computer_repair_in_progress.jpg"
-                        alt="A technician repairing the internal components of a computer"
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Motherboard_fitted.jpg/960px-Motherboard_fitted.jpg"
+                        alt="A motherboard fitted into the lower case of a computer"
                         data-i18n-alt="photo3Alt"
                         loading="lazy">
                 </a>
                 <figcaption>
-                    <h3 data-i18n="photo3Title">Tietokoneen korjaus</h3>
-                    <p data-i18n="photo3Description">Teknikko työskentelee tietokoneen sisäisten komponenttien parissa.</p>
+                    <h3 data-i18n="photo3Title">Emolevyn asentaminen koteloon</h3>
+                    <p data-i18n="photo3Description">Emolevy asetetaan ja kiinnitetään tietokoneen koteloon.</p>
                     <small class="photo-credit">
                         <span data-i18n="photoCredit">Kuva:</span>
-                        <a href="https://commons.wikimedia.org/wiki/File:Computer_repair_in_progress.jpg"
-                            target="_blank" rel="noopener noreferrer">Vintechcomputerservices</a>
+                        <a href="https://commons.wikimedia.org/wiki/File:Motherboard_fitted.jpg"
+                            target="_blank" rel="noopener noreferrer">tony_duell</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/2.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+            <!-- Photo 4: PC build with CPU, RAM and graphics card — CC BY-SA 2.0 -->
+            <figure class="gallery-card carousel-slide">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/ATX_computer_case_-_left_-_2018-05-18.jpg/960px-ATX_computer_case_-_left_-_2018-05-18.jpg"
+                        alt="A computer case with the CPU cooler, RAM and graphics card installed"
+                        data-i18n-alt="photo4Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo4Title">Prosessorin, RAM-muistin ja näytönohjaimen asennus</h3>
+                    <p data-i18n="photo4Description">Prosessori, RAM-muisti ja näytönohjain asennettuina tietokoneen koteloon.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg"
+                            target="_blank" rel="noopener noreferrer">Bretwa</a>
                         ·
                         <a href="https://creativecommons.org/licenses/by-sa/4.0/"
                             target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
@@ -784,49 +819,24 @@
                 </figcaption>
             </figure>
 
-            <!-- Photo 4: CSIRO server racks — CC BY 3.0 -->
+            <!-- Photo 5: Fully built computer — CC BY-SA 4.0 -->
             <figure class="gallery-card carousel-slide">
                 <a class="gallery-image-link"
-                    href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
+                    href="https://commons.wikimedia.org/wiki/File:Custom_built_computer_from_2016.jpg"
                     target="_blank" rel="noopener noreferrer">
                     <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg/1280px-CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
-                        alt="A row of computer servers housed in server racks"
-                        data-i18n-alt="photo4Alt"
-                        loading="lazy">
-                </a>
-                <figcaption>
-                    <h3 data-i18n="photo4Title">Palvelinympäristö</h3>
-                    <p data-i18n="photo4Description">Palvelinräkki, jossa on useita tietokoneita ja palvelimia.</p>
-                    <small class="photo-credit">
-                        <span data-i18n="photoCredit">Kuva:</span>
-                        <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
-                            target="_blank" rel="noopener noreferrer">CSIRO</a>
-                        ·
-                        <a href="https://creativecommons.org/licenses/by/3.0/"
-                            target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
-                    </small>
-                </figcaption>
-            </figure>
-
-            <!-- Photo 5: Technician at work — CC BY-SA 4.0 -->
-            <figure class="gallery-card carousel-slide">
-                <a class="gallery-image-link"
-                    href="https://commons.wikimedia.org/wiki/File:Technician_at_work.jpg"
-                    target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Technician_at_work.jpg/1280px-Technician_at_work.jpg"
-                        alt="A technician working with computer equipment"
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Custom_built_computer_from_2016.jpg/960px-Custom_built_computer_from_2016.jpg"
+                        alt="A fully built custom desktop computer"
                         data-i18n-alt="photo5Alt"
                         loading="lazy">
                 </a>
                 <figcaption>
-                    <h3 data-i18n="photo5Title">Teknikko työssään</h3>
-                    <p data-i18n="photo5Description">Teknikko työskentelee tietoteknisen laitteen parissa.</p>
+                    <h3 data-i18n="photo5Title">Valmis koottu tietokone</h3>
+                    <p data-i18n="photo5Description">Valmis pöytätietokone kaikkien komponenttien asentamisen jälkeen.</p>
                     <small class="photo-credit">
                         <span data-i18n="photoCredit">Kuva:</span>
-                        <a href="https://commons.wikimedia.org/wiki/File:Technician_at_work.jpg"
-                            target="_blank" rel="noopener noreferrer">Natnael Tadele</a>
+                        <a href="https://commons.wikimedia.org/wiki/File:Custom_built_computer_from_2016.jpg"
+                            target="_blank" rel="noopener noreferrer">BornaKia</a>
                         ·
                         <a href="https://creativecommons.org/licenses/by-sa/4.0/"
                             target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
@@ -835,7 +845,6 @@
             </figure>
 
         </div>
-
         <div class="carousel-controls" aria-label="Photo carousel controls">
             <button type="button" class="carousel-arrow" id="carouselPrevious" aria-label="Previous photo" title="Previous photo">&#10094;</button>
 
@@ -857,6 +866,38 @@
         </p>
 
     </div>
+</section>
+
+
+<!-- Independent PC building gallery. These five photos are separate from the carousel. -->
+<section class="build-process-gallery" id="build-process-gallery">
+  <div class="container">
+    <h2 class="section-title" data-i18n="buildGalleryTitle">PC:n kokoaminen vaihe vaiheelta</h2>
+    <p class="section-description" data-i18n="buildGalleryDescription">Viisi erillistä kuvaa tietokoneen kokoamisen eri vaiheista. Tämä galleria ei kuulu automaattisesti vaihtuvaan kuvaesitykseen.</p>
+    <div class="build-process-grid">
+      <figure class="build-process-card">
+        <a class="gallery-image-link" href="https://commons.wikimedia.org/wiki/File:ThinkPad_X230_-_empty_case_and_display-1786.jpg" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ThinkPad_X230_-_empty_case_and_display-1786.jpg" alt="Empty computer casing before components are installed" loading="lazy"></a>
+        <figcaption><h3 data-i18n="buildPhoto1Title">1. Tyhjä tietokonekotelo</h3><p data-i18n="buildPhoto1Description">Tyhjä tietokoneen runko ennen komponenttien asentamista.</p><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:ThinkPad_X230_-_empty_case_and_display-1786.jpg" target="_blank" rel="noopener noreferrer">Raimond Spekking</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure class="build-process-card">
+        <a class="gallery-image-link" href="https://commons.wikimedia.org/wiki/File:Computer_motherboard.jpg" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Computer_motherboard.jpg" alt="A computer motherboard shown separately" loading="lazy"></a>
+        <figcaption><h3 data-i18n="buildPhoto2Title">2. Emolevy</h3><p data-i18n="buildPhoto2Description">Emolevy ennen sen asentamista tietokoneen koteloon.</p><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Computer_motherboard.jpg" target="_blank" rel="noopener noreferrer">Kurt Kaiser</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption>
+      </figure>
+      <figure class="build-process-card">
+        <a class="gallery-image-link" href="https://commons.wikimedia.org/wiki/File:Motherboard_fitted.jpg" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Motherboard_fitted.jpg" alt="Motherboard fitted into the lower case of a computer" loading="lazy"></a>
+        <figcaption><h3 data-i18n="buildPhoto3Title">3. Emolevyn asentaminen</h3><p data-i18n="buildPhoto3Description">Emolevy asennetaan tietokoneen koteloon.</p><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Motherboard_fitted.jpg" target="_blank" rel="noopener noreferrer">tony_duell</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></small></figcaption>
+      </figure>
+      <figure class="build-process-card">
+        <a class="gallery-image-link" href="https://commons.wikimedia.org/wiki/File:Dllu_small_form_factor_pc_2024_left_side_open.jpg" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dllu_small_form_factor_pc_2024_left_side_open.jpg" alt="Inside of a computer with its graphics card and other components installed" loading="lazy"></a>
+        <figcaption><h3 data-i18n="buildPhoto4Title">4. RAM, prosessori ja näytönohjain</h3><p data-i18n="buildPhoto4Description">Kuva tietokoneen sisäosista, kun keskeiset komponentit ovat paikoillaan.</p><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Dllu_small_form_factor_pc_2024_left_side_open.jpg" target="_blank" rel="noopener noreferrer">Dllu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure class="build-process-card">
+        <a class="gallery-image-link" href="https://commons.wikimedia.org/wiki/File:Custom_computer_build.jpg" target="_blank" rel="noopener noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Custom_computer_build.jpg" alt="A fully built desktop computer" loading="lazy"></a>
+        <figcaption><h3 data-i18n="buildPhoto5Title">5. Valmis tietokone</h3><p data-i18n="buildPhoto5Description">Valmis tietokone kokoamisen jälkeen.</p><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Custom_computer_build.jpg" target="_blank" rel="noopener noreferrer">Tonyjonesissocool</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption>
+      </figure>
+    </div>
+    <p class="gallery-note" data-i18n="buildGalleryNote">Kuvien alkuperäiset lähteet ja Creative Commons -käyttöoikeudet löytyvät kuvaajakohtaisista linkeistä.</p>
+  </div>
 </section>
 
 <section class="about" id="about">
@@ -1169,29 +1210,43 @@
 
             galleryTitle: "Tietokoneen asennus käytännössä",
 
-            galleryDescription: "Tutustu tietokoneiden huoltoon, kannettavien korjaukseen ja IT-laitteisiin.",
+            galleryDescription: "Tutustu tietokoneen kokoamiseen tyhjästä kotelosta valmiiksi tietokoneeksi.",
 
             photoCredit: "Kuva:",
 
-            photo1Title: "Kannettavan tietokoneen huolto",
-            photo1Description: "Kannettavan tietokoneen sisäosien tarkastus ja huolto.",
-            photo1Alt: "Kannettavaa tietokonetta huolletaan sen sisäosien ollessa esillä.",
+            photo1Title: "Tyhjä tietokonekotelo",
+            photo1Description: "Uusi tietokonekotelo ennen komponenttien asentamista.",
+            photo1Alt: "Tyhjä tietokonekotelo ennen komponenttien asentamista.",
 
-            photo2Title: "Purettu kannettava tietokone",
-            photo2Description: "Kannettavan tietokoneen osat näkyvissä huoltoa ja korjausta varten.",
-            photo2Alt: "Purettu kannettava tietokone, jonka sisäosat ovat erillään.",
+            photo2Title: "Emolevy",
+            photo2Description: "Tietokoneen emolevy ennen sen asentamista koteloon.",
+            photo2Alt: "Tietokoneen emolevy erillään ennen asentamista.",
 
-            photo3Title: "Tietokoneen korjaus",
-            photo3Description: "Teknikko työskentelee tietokoneen sisäisten komponenttien parissa.",
-            photo3Alt: "Teknikko korjaa tietokoneen sisäisiä komponentteja.",
+            photo3Title: "Emolevyn asentaminen koteloon",
+            photo3Description: "Emolevy asetetaan ja kiinnitetään tietokoneen koteloon.",
+            photo3Alt: "Emolevy asennettuna tietokoneen koteloon.",
 
-            photo4Title: "Palvelinympäristö",
-            photo4Description: "Palvelinräkki, jossa on useita tietokoneita ja palvelimia.",
-            photo4Alt: "Rivi tietokoneita ja palvelimia palvelinräkeissä.",
+            photo4Title: "Prosessori, RAM-muisti ja näytönohjain asennettuina",
+            photo4Description: "Prosessori, RAM-muisti ja näytönohjain asennettuina tietokoneen koteloon.",
+            photo4Alt: "Tietokoneen kotelo, johon prosessori, RAM-muisti ja näytönohjain on asennettu.",
 
-            photo5Title: "Teknikko työssään",
-            photo5Description: "Teknikko työskentelee tietoteknisen laitteen parissa.",
-            photo5Alt: "Teknikko työskentelee tietokonelaitteiden parissa.",
+            photo5Title: "Valmis koottu tietokone",
+            photo5Description: "Valmis pöytätietokone kaikkien komponenttien asentamisen jälkeen.",
+            photo5Alt: "Valmis koottu pöytätietokone.",
+
+            buildGalleryTitle: "PC:n kokoaminen vaihe vaiheelta",
+            buildGalleryDescription: "Viisi erillistä kuvaa tietokoneen kokoamisen eri vaiheista. Tämä galleria ei kuulu automaattisesti vaihtuvaan kuvaesitykseen.",
+            buildPhoto1Title: "1. Tyhjä tietokonekotelo",
+            buildPhoto1Description: "Tyhjä tietokoneen runko ennen komponenttien asentamista.",
+            buildPhoto2Title: "2. Emolevy",
+            buildPhoto2Description: "Emolevy ennen sen asentamista tietokoneen koteloon.",
+            buildPhoto3Title: "3. Emolevyn asentaminen",
+            buildPhoto3Description: "Emolevy asennetaan tietokoneen koteloon.",
+            buildPhoto4Title: "4. RAM, prosessori ja näytönohjain",
+            buildPhoto4Description: "Kuva tietokoneen sisäosista, kun keskeiset komponentit ovat paikoillaan.",
+            buildPhoto5Title: "5. Valmis tietokone",
+            buildPhoto5Description: "Valmis tietokone kokoamisen jälkeen.",
+            buildGalleryNote: "Kuvien alkuperäiset lähteet ja Creative Commons -käyttöoikeudet löytyvät kuvaajakohtaisista linkeistä.",
 
             galleryNote: "Kuvien tekijät ja Creative Commons -lisenssit löytyvät jokaisen kuvan yhteydessä olevista linkeistä.",
 
@@ -1292,29 +1347,43 @@
 
             galleryTitle: "Computer Installation in Practice",
 
-            galleryDescription: "Explore computer maintenance, laptop repairs and IT equipment.",
+            galleryDescription: "Follow the process of building a computer, from an empty case to a completed PC.",
 
             photoCredit: "Photo:",
 
-            photo1Title: "Laptop Maintenance",
-            photo1Description: "A laptop being inspected and serviced with its internal components exposed.",
-            photo1Alt: "A laptop being serviced with its internal components exposed.",
+            photo1Title: "Empty Computer Case",
+            photo1Description: "A new computer case before any components are installed.",
+            photo1Alt: "An empty computer case before components are installed.",
 
-            photo2Title: "Disassembled Laptop",
-            photo2Description: "A laptop taken apart to show its components for maintenance and repair.",
-            photo2Alt: "A disassembled laptop with its internal parts laid out.",
+            photo2Title: "Motherboard",
+            photo2Description: "A computer motherboard shown separately before installation.",
+            photo2Alt: "A computer motherboard shown separately before installation.",
 
-            photo3Title: "Computer Repair",
-            photo3Description: "A technician working on the internal components of a computer.",
-            photo3Alt: "A technician repairing the internal components of a computer.",
+            photo3Title: "Installing the Motherboard",
+            photo3Description: "The motherboard being fitted into the computer case.",
+            photo3Alt: "A motherboard fitted into a computer case.",
 
-            photo4Title: "Server Environment",
-            photo4Description: "A server rack containing multiple computers and servers.",
-            photo4Alt: "A row of computer servers housed in server racks.",
+            photo4Title: "CPU, RAM and Graphics Card Installed",
+            photo4Description: "A computer case with the CPU cooler, RAM and graphics card installed.",
+            photo4Alt: "A computer case with the CPU cooler, RAM and graphics card installed.",
 
-            photo5Title: "Technician at Work",
-            photo5Description: "A technician working with IT equipment.",
-            photo5Alt: "A technician working with computer equipment.",
+            photo5Title: "Fully Built Computer",
+            photo5Description: "A completed desktop computer after all components have been installed.",
+            photo5Alt: "A fully assembled custom desktop computer.",
+
+            buildGalleryTitle: "PC Building Step by Step",
+            buildGalleryDescription: "Five separate photos showing stages of computer assembly. This gallery is separate from the automatic photo carousel.",
+            buildPhoto1Title: "1. Empty computer case",
+            buildPhoto1Description: "An empty computer casing before components are installed.",
+            buildPhoto2Title: "2. Motherboard",
+            buildPhoto2Description: "A motherboard shown separately before it is fitted into the computer case.",
+            buildPhoto3Title: "3. Installing the motherboard",
+            buildPhoto3Description: "The motherboard being fitted into the computer case.",
+            buildPhoto4Title: "4. RAM, CPU and graphics card",
+            buildPhoto4Description: "A view inside a computer with its main components in place.",
+            buildPhoto5Title: "5. Fully built computer",
+            buildPhoto5Description: "A completed computer after assembly.",
+            buildGalleryNote: "Original image sources and Creative Commons licences are available through the photographer and licence links.",
 
             galleryNote: "Image authors and Creative Commons licences are listed in the links provided with each photo.",
 
@@ -1415,30 +1484,43 @@
 
             galleryTitle: "Datorinstallation i praktiken",
 
-            galleryDescription: "Utforska datorunderhåll, reparation av bärbara datorer och IT-utrustning.",
+            galleryDescription: "Följ processen när en dator byggs, från ett tomt chassi till en färdig dator.",
 
             photoCredit: "Foto:",
 
-            photo1Title: "Underhåll av bärbar dator",
-            photo1Description: "En bärbar dator kontrolleras och servas med de inre komponenterna synliga.",
-            photo1Alt: "En bärbar dator servas med de inre komponenterna synliga.",
+            photo1Title: "Tomt datorchassi",
+            photo1Description: "Ett nytt datorchassi innan några komponenter har installerats.",
+            photo1Alt: "Ett tomt datorchassi innan komponenterna installeras.",
 
-            photo2Title: "Demonterad bärbar dator",
-            photo2Description: "En bärbar dator har tagits isär för att visa komponenterna vid underhåll och reparation.",
-            photo2Alt: "En demonterad bärbar dator med de inre delarna utlagda.",
+            photo2Title: "Moderkort",
+            photo2Description: "Ett moderkort som visas separat före installationen.",
+            photo2Alt: "Ett moderkort som visas separat före installationen.",
             
-            photo3Title: "Datorreparation",
-            photo3Description: "En tekniker arbetar med datorns interna komponenter.",
-            photo3Alt: "En tekniker reparerar datorns interna komponenter.",
+            photo3Title: "Installera moderkortet i chassit",
+            photo3Description: "Moderkortet monteras i datorns chassi.",
+            photo3Alt: "Ett moderkort monterat i datorns chassi.",
 
-            photo4Title: "Servermiljö",
-            photo4Description: "Ett serverrack med flera datorer och servrar.",
-            photo4Alt: "En rad datorer och servrar i serverrack.",
+            photo4Title: "Processor, RAM och grafikkort installerade",
+            photo4Description: "En dator med processor, RAM och grafikkort installerade i chassit.",
+            photo4Alt: "En dator med processor, RAM och grafikkort installerade i chassit.",
 
-            photo5Title: "Tekniker i arbete",
-            photo5Description: "En tekniker arbetar med IT-utrustning.",
-            photo5Alt: "En tekniker arbetar med datorutrustning.",
+            photo5Title: "Färdigbyggd dator",
+            photo5Description: "En färdig stationär dator efter att alla komponenter har installerats.",
+            photo5Alt: "En färdigmonterad stationär dator.",
 
+            buildGalleryTitle: "PC-byggande steg för steg",
+            buildGalleryDescription: "Fem separata bilder som visar olika steg i datorbygget. Detta galleri är separat från det automatiska bildspelet.",
+            buildPhoto1Title: "1. Tomt datorchassi",
+            buildPhoto1Description: "Ett tomt datorchassi innan komponenterna installeras.",
+            buildPhoto2Title: "2. Moderkort",
+            buildPhoto2Description: "Ett moderkort som visas separat innan det monteras i datorchassit.",
+            buildPhoto3Title: "3. Montering av moderkortet",
+            buildPhoto3Description: "Moderkortet monteras i datorchassit.",
+            buildPhoto4Title: "4. RAM, processor och grafikkort",
+            buildPhoto4Description: "En vy inuti datorn med de viktigaste komponenterna på plats.",
+            buildPhoto5Title: "5. Färdigbyggd dator",
+            buildPhoto5Description: "En färdig dator efter monteringen.",
+            buildGalleryNote: "Bildernas ursprungliga källor och Creative Commons-licenser finns via fotografens och licenslänkarna.",
             galleryNote: "Bildskapare och Creative Commons-licenser anges i länkarna intill varje foto.",
 
             aboutTitle: "Om TechCare",
