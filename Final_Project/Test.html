@@ -1543,8 +1543,11 @@
 
         document.title = language === "fi"
             ? "TechCare | Tietokonepalvelut"
-            : "TechCare | Computer Services"
-            : "TechCare | Datorservice";
+            : language === "en"
+            ? "TechCare | Computer Services"
+            : language === "sv"
+            ? "TechCare | Datorservice"
+            : "TechCare | Tietokonepalvelut";
 
         document.getElementById("form-message").textContent = "";
 
