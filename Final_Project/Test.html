@@ -522,15 +522,15 @@
 
                 <div class="language-buttons">
 
-                    <button type="button" id="fiButton" onclick="changeLanguage('fi')">
+                    <button type="button" id="fiButton" aria-label="Suomi" aria-pressed="true">
                         <img src="https://flagcdn.com/fi.svg" alt="Finnish flag">
                     </button>
 
-                    <button type="button" id="usButton" onclick="changeLanguage('en')">
+                    <button type="button" id="usButton" aria-label="English" aria-pressed="false">
                         <img src="https://flagcdn.com/us.svg" alt="US flag">
                     </button>
 
-                    <button type="button" id="seButton" onclick="changeLanguage('sv')">
+                    <button type="button" id="seButton" aria-label="Svenska" aria-pressed="false">
                         <img src="https://flagcdn.com/se.svg" alt="Swedish flag">
                     </button>
                     
@@ -542,7 +542,7 @@
 <section class="hero" id="home">
     <div class="container">
 
-        <h1>
+        <h1 data-i18n="heroTitle">
             Tietokonehuolto ja IT-palvelut pääkaupunkiseudulla
         </h1>
 
@@ -1137,7 +1137,7 @@
             navAreas: "Toiminta-alueet",
             navContact: "Ota yhteyttä",
 
-            heroTitle: "Ammattimaiset tietokonepalvelut",
+            heroTitle: "Tietokonehuolto ja IT-palvelut pääkaupunkiseudulla",
 
             heroDescription: "Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita, joiden avulla tekniikka voi toimia sujuvasti.",
 
@@ -1221,6 +1221,9 @@
             option2: "Tietokoneen asennus",
             option3: "Vianetsintä",
             option4: "Muu",
+
+            phoneLabel: "Puhelinnumerosi",
+            phonePlaceholder: "Anna puhelinnumerosi",
 
             deviceLabel: "Tietokone tai laite",
             devicePlaceholder: "Esimerkiksi: HP kannettava, pöytätietokone...",
@@ -1342,6 +1345,9 @@
             option3: "Troubleshooting",
             option4: "Other",
 
+            phoneLabel: "Your Phone Number",
+            phonePlaceholder: "Enter your phone number",
+
             deviceLabel: "Computer or Device",
             devicePlaceholder: "For example: HP laptop, desktop PC...",
 
@@ -1462,6 +1468,9 @@
             option3: "Felsökning",
             option4: "Annat",
 
+            phoneLabel: "Ditt telefonnummer",
+            phonePlaceholder: "Ange ditt telefonnummer",
+
             deviceLabel: "Dator eller enhet",
             devicePlaceholder: "Till exempel: HP bärbar dator, stationär PC...",
 
@@ -1472,111 +1481,122 @@
             customerPhonePlaceholder: "Ange ditt telefonnummer",
 
             submitButton: "Skicka meddelande",
-            }
+
+            copyright: "Alla rättigheter förbehållna.",
+            formError: "Fyll i alla obligatoriska fält.",
+            formOpening: "Öppnar ditt e-postprogram...",
+            emailSubject: "Ny förfrågan om datortjänster",
+            emailName: "Namn",
+            emailAddress: "E-post",
+            emailService: "Önskad tjänst",
+            emailDevice: "Enhet",
+            emailMessage: "Meddelande",
+            emailUnknown: "Ej angivet",
+            customerPhoneLabel: "Ditt telefonnummer",
+            customerPhonePlaceholder: "Ange ditt telefonnummer"
+        }
     };
 
     let currentLanguage = "fi";
 
-    function changeLanguage(language) {
+    // This function is attached to window so it is available to the page.
+    window.changeLanguage = function(language) {
 
-        if (!translations[language]) return;
+        if (!Object.prototype.hasOwnProperty.call(translations, language)) {
+            return;
+        }
 
         currentLanguage = language;
-
         const text = translations[language];
 
         document.documentElement.lang = language;
 
+        // Translate normal text.
         document.querySelectorAll("[data-i18n]").forEach(element => {
-
             const key = element.dataset.i18n;
-
-            if (text[key]) {
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
                 element.textContent = text[key];
             }
-
         });
 
+        // Translate image descriptions for accessibility.
         document.querySelectorAll("[data-i18n-alt]").forEach(element => {
-
             const key = element.dataset.i18nAlt;
-
-            if (text[key]) {
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
                 element.alt = text[key];
             }
-
         });
 
+        // Translate input placeholders.
         document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-
             const key = element.dataset.i18nPlaceholder;
-
-            if (text[key]) {
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
                 element.placeholder = text[key];
             }
-
         });
 
-        document.getElementById("fiButton").classList.toggle(
-            "active", language === "fi"
-        );
+        // Update the active language button and accessibility state.
+        const languageButtons = {
+            fi: document.getElementById("fiButton"),
+            en: document.getElementById("usButton"),
+            sv: document.getElementById("seButton")
+        };
 
-        document.getElementById("usButton").classList.toggle(
-            "active", language === "en"
-        );
+        Object.entries(languageButtons).forEach(([code, button]) => {
+            const isActive = code === language;
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
 
-        document.getElementById("seButton").classList.toggle(
-            "active", language === "sv"
-        );
+        // Set the browser tab title for the selected language.
+        const pageTitles = {
+            fi: "TechCare | Tietokonepalvelut",
+            en: "TechCare | Computer Services",
+            sv: "TechCare | Datorservice"
+        };
+        document.title = pageTitles[language];
 
-        document.getElementById("fiButton").setAttribute(
-            "aria-pressed", language === "fi"
-        );
+        const formMessage = document.getElementById("form-message");
+        if (formMessage) {
+            formMessage.textContent = "";
+        }
 
-        document.getElementById("usButton").setAttribute(
-            "aria-pressed", language === "en"
-        );
-
-        document.getElementById("seButton").setAttribute(
-            "aria-pressed", language === "sv"
-        );
-
-        document.title = language === "fi"
-            ? "TechCare | Tietokonepalvelut"
-            : language === "en"
-            ? "TechCare | Computer Services"
-            : language === "sv"
-            ? "TechCare | Datorservice"
-            : "TechCare | Tietokonepalvelut";
-
-        document.getElementById("form-message").textContent = "";
-
+        // Remember the selected language when browser storage is available.
         try {
-
             localStorage.setItem("techcare-language", language);
-
         } catch (error) {
-
+            // Language switching still works when storage is disabled.
         }
+    };
 
-    }
+    // Connect the three flag buttons to the language function.
+    document.getElementById("fiButton").addEventListener("click", () => {
+        window.changeLanguage("fi");
+    });
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    document.getElementById("usButton").addEventListener("click", () => {
+        window.changeLanguage("en");
+    });
 
+    document.getElementById("seButton").addEventListener("click", () => {
+        window.changeLanguage("sv");
+    });
+
+    // Set the copyright year.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Restore the last selected language, or use Finnish by default.
+    let savedLanguage = "fi";
     try {
-
-        const savedLanguage = localStorage.getItem("techcare-language");
-
-        if (savedLanguage && translations[savedLanguage]) {
-
-            changeLanguage(savedLanguage);
-
+        const storedLanguage = localStorage.getItem("techcare-language");
+        if (storedLanguage && Object.prototype.hasOwnProperty.call(translations, storedLanguage)) {
+            savedLanguage = storedLanguage;
         }
-
     } catch (error) {
-
+        // Use Finnish when browser storage is unavailable.
     }
+
+    window.changeLanguage(savedLanguage);
 
     document.getElementById("contactForm").addEventListener(
         "submit",
