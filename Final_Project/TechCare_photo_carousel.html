@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional computer maintenance, troubleshooting and installation services.">
+
+    <title>TechCare | Tietokonepalvelut</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            background: #101c35;
+            color: white;
+            padding: 18px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #38bdf8; }
+
+        /* Language buttons and responsive flag images */
+        .language-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .language-buttons button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            padding: 4px 6px;
+            min-width: 34px;
+            min-height: 34px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .language-buttons button img {
+            display: block;
+            width: 22px !important;
+            height: auto !important;
+            max-width: none !important;
+            object-fit: contain;
+        }
+
+        .language-buttons button:hover,
+        .language-buttons button.active {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.15);
+        }
+
+        /* Smaller flags on tablets */
+        @media screen and (max-width: 900px) {
+            .language-buttons button img {
+                width: 19px !important;
+            }
+        }
+
+        /* Smallest flags on mobile phones */
+        @media screen and (max-width: 600px) {
+            .language-buttons {
+                gap: 5px;
+            }
+
+            .language-buttons button {
+                min-width: 30px;
+                min-height: 30px;
+                padding: 3px 4px;
+            }
+
+            .language-buttons button img {
+                width: 16px !important;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #101c35, #1e3a5f);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            color: #dbeafe;
+        }
+
+        .button {
+            display: inline-block;
+            background: #38bdf8;
+            color: #082f49;
+            padding: 14px 27px;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        section { padding: 75px 0; }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #101c35;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            color: #64748b;
+        }
+
+        /* SERVICES */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .service-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: #101c35;
+        }
+
+        .service-card p { color: #64748b; }
+
+        .installation-gallery {
+            background: #eaf2fb;
+        }
+
+        /* PHOTO CAROUSEL */
+        .gallery-carousel {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .gallery-carousel .gallery-card {
+            display: none;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .gallery-carousel .gallery-card.active {
+            display: block;
+            animation: carouselFade 0.6s ease;
+        }
+
+        @keyframes carouselFade {
+            from { opacity: 0.55; }
+            to { opacity: 1; }
+        }
+
+        .gallery-carousel .gallery-card img {
+            height: 420px;
+            object-fit: contain;
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .carousel-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: #101c35;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .carousel-arrow:hover {
+            background: #0284c7;
+            transform: scale(1.05);
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .carousel-dot {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #94a3b8;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .carousel-dot.active {
+            background: #0284c7;
+            transform: scale(1.25);
+        }
+
+        .carousel-status {
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .gallery-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .gallery-image-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #e2e8f0;
+        }
+
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #e2e8f0;
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-card h3 {
+            color: #101c35;
+            font-size: 18px;
+            margin: 15px 0 8px;
+        }
+
+        .gallery-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .photo-credit {
+            display: block;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .photo-credit a {
+            color: #0284c7;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .photo-credit a:hover {
+            color: #0369a1;
+        }
+
+        .gallery-note {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        .about { background: white; }
+
+        /* SERVICE AREAS */
+        .service-areas { background: #eaf2fb; }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .area-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .area-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .area-card h3 {
+            color: #101c35;
+            font-size: 19px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #475569;
+            font-size: 17px;
+        }
+
+        .contact-section { background: white; }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 23px;
+            margin-bottom: 20px;
+            color: #101c35;
+        }
+
+        .contact-info p {
+            margin-bottom: 18px;
+            color: #64748b;
+        }
+
+        .contact-info a {
+            color: #0284c7;
+            font-weight: bold;
+        }
+
+        .contact-form {
+            background: #f5f7fb;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .contact-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid #38bdf8;
+            border-color: #0284c7;
+        }
+
+        .contact-form textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #form-message {
+            margin-top: 15px;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #101c35;
+            color: #cbd5e1;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        footer p { font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .area-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero { padding: 75px 20px; }
+
+            .hero h1 { font-size: 34px; }
+
+            .services { grid-template-columns: 1fr; }
+
+            .contact-wrapper { grid-template-columns: 1fr; }
+
+            .section-title { font-size: 27px; }
+        }
+
+        @media (max-width: 520px) {
+            .area-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-carousel .gallery-card img {
+                height: 280px;
+            }
+
+            .carousel-controls {
+                gap: 12px;
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="TechCare_responsive_flags.css">
+
+
+<!-- Primary SEO -->
+<title>Tietokonehuolto pääkaupunkiseudulla | TechCare</title>
+
+<meta name="description"
+      content="TechCare tarjoaa tietokonehuoltoa, asennuksia ja vianetsintää Espoossa, Helsingissä, Vantaalla ja Kauniaisissa. Ota yhteyttä ja kysy lisää.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://raksamiksa.github.io/website_dev_course_autumn_2026/Test/Test.html">
+
+<!-- Social media sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tietokonehuolto pääkaupunkiseudulla | TechCare">
+<meta property="og:description"
+      content="Tietokoneiden huolto-, asennus- ja vianetsintäpalvelut Espoossa, Helsingissä, Vantaalla ja Kauniaisissa.">
+<meta property="og:url" content="https://raksamiksa.github.io/website_dev_course_autumn_2026/Test/Test.html">
+<meta property="og:locale" content="fi_FI">
+
+
+
+
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+            <a href="#home" class="logo">TechCare</a>
+
+            <div class="nav-right">
+
+                <ul class="nav-links">
+                    <li><a href="#home" data-i18n="navHome">Koti</a></li>
+                    <li><a href="#services" data-i18n="navServices">Palvelut</a></li>
+                    <li><a href="#installation-gallery" data-i18n="navGallery">Galleria</a></li>
+                    <li><a href="#about" data-i18n="navAbout">Tietoja</a></li>
+                    <li><a href="#service-areas" data-i18n="navAreas">Toiminta-alueet</a></li>
+                    <li><a href="#contact" data-i18n="navContact">Yhteystiedot</a></li>
+                </ul>
+
+                <div class="language-buttons">
+
+                    <button type="button" id="fiButton" aria-label="Suomi" aria-pressed="true">
+                        <img src="https://flagcdn.com/fi.svg" alt="Finnish flag">
+                    </button>
+
+                    <button type="button" id="usButton" aria-label="English" aria-pressed="false">
+                        <img src="https://flagcdn.com/us.svg" alt="US flag">
+                    </button>
+
+                    <button type="button" id="seButton" aria-label="Svenska" aria-pressed="false">
+                        <img src="https://flagcdn.com/se.svg" alt="Swedish flag">
+                    </button>
+                    
+                    </div>
+                </div>
+            </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <h1 data-i18n="heroTitle">
+            Tietokonehuolto ja IT-palvelut pääkaupunkiseudulla
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia
+            tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita,
+            joiden avulla tekniikka voi toimia sujuvasti.
+        </p>
+
+        <a href="#contact" class="button" data-i18n="heroButton">
+            Ota yhteyttä
+        </a>
+
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="servicesTitle">
+            Palvelumme
+        </h2>
+
+        <p class="section-description" data-i18n="servicesDescription">
+            Tietokoneen ylläpidosta uusiin asennuksiin,
+            autamme sinua teknologian tarpeissasi.
+        </p>
+
+        <div class="services">
+
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+
+                <h3 data-i18n="service1Title">
+                    Tietokoneen ylläpito
+                </h3>
+
+                <p data-i18n="service1Description">
+                    Tietokoneiden puhdistus, suorituskyvyn parannukset,
+                    ohjelmistopäivitykset ja yleinen ylläpito
+                    tietokoneen pitämiseksi kunnossa.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+
+                <h3 data-i18n="service2Title">
+                    Tietokoneen asennus
+                </h3>
+
+                <p data-i18n="service2Description">
+                    Käyttöjärjestelmän asennus, tietokoneen asetukset,
+                    ajureiden asennus ja uusien tietokoneiden määritys.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+
+                <h3 data-i18n="service3Title">
+                    Vianetsintä
+                </h3>
+
+                <p data-i18n="service3Description">
+                    Hitauden poistaminen, ohjelmistoviat, yhteysvirheet,
+                    laitteistoviat ja muut tekniset ongelmat.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="installation-gallery" id="installation-gallery">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="galleryTitle">
+            Tietokoneen asennus käytännössä
+        </h2>
+
+        <p class="section-description" data-i18n="galleryDescription">
+            Tutustu tietokoneiden kokoamiseen, komponenttien
+            asentamiseen ja valmiisiin tietokoneisiin.
+        </p>
+
+        <div class="gallery-carousel" id="photoCarousel" aria-live="polite">
+
+            <!-- Photo 1: Laptop Repair — CC BY 4.0 -->
+            <figure class="gallery-card carousel-slide active">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Laptop_Repair.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laptop_Repair.jpg/960px-Laptop_Repair.jpg"
+                        alt="A laptop being serviced with its internal components exposed"
+                        data-i18n-alt="photo1Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo1Title">Kannettavan tietokoneen huolto</h3>
+                    <p data-i18n="photo1Description">Kannettavan tietokoneen sisäosien tarkastus ja huolto.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Laptop_Repair.jpg"
+                            target="_blank" rel="noopener noreferrer">Augustin Wafflart</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/4.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+            <!-- Photo 2: Disassembled laptop — CC BY-SA 4.0 -->
+            <figure class="gallery-card carousel-slide">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Disassembled_laptop.jpg/960px-Disassembled_laptop.jpg"
+                        alt="A disassembled laptop with its internal parts laid out"
+                        data-i18n-alt="photo2Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo2Title">Purettu kannettava tietokone</h3>
+                    <p data-i18n="photo2Description">Kannettavan tietokoneen osat näkyvissä huoltoa ja korjausta varten.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg"
+                            target="_blank" rel="noopener noreferrer">Tulumnes</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+            <!-- Photo 3: Computer repair in progress — CC BY-SA 4.0 -->
+            <figure class="gallery-card carousel-slide">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Computer_repair_in_progress.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Computer_repair_in_progress.jpg/1280px-Computer_repair_in_progress.jpg"
+                        alt="A technician repairing the internal components of a computer"
+                        data-i18n-alt="photo3Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo3Title">Tietokoneen korjaus</h3>
+                    <p data-i18n="photo3Description">Teknikko työskentelee tietokoneen sisäisten komponenttien parissa.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Computer_repair_in_progress.jpg"
+                            target="_blank" rel="noopener noreferrer">Vintechcomputerservices</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+            <!-- Photo 4: CSIRO server racks — CC BY 3.0 -->
+            <figure class="gallery-card carousel-slide">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg/1280px-CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
+                        alt="A row of computer servers housed in server racks"
+                        data-i18n-alt="photo4Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo4Title">Palvelinympäristö</h3>
+                    <p data-i18n="photo4Description">Palvelinräkki, jossa on useita tietokoneita ja palvelimia.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg"
+                            target="_blank" rel="noopener noreferrer">CSIRO</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by/3.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+            <!-- Photo 5: Technician at work — CC BY-SA 4.0 -->
+            <figure class="gallery-card carousel-slide">
+                <a class="gallery-image-link"
+                    href="https://commons.wikimedia.org/wiki/File:Technician_at_work.jpg"
+                    target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Technician_at_work.jpg/1280px-Technician_at_work.jpg"
+                        alt="A technician working with computer equipment"
+                        data-i18n-alt="photo5Alt"
+                        loading="lazy">
+                </a>
+                <figcaption>
+                    <h3 data-i18n="photo5Title">Teknikko työssään</h3>
+                    <p data-i18n="photo5Description">Teknikko työskentelee tietoteknisen laitteen parissa.</p>
+                    <small class="photo-credit">
+                        <span data-i18n="photoCredit">Kuva:</span>
+                        <a href="https://commons.wikimedia.org/wiki/File:Technician_at_work.jpg"
+                            target="_blank" rel="noopener noreferrer">Natnael Tadele</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </small>
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <div class="carousel-controls" aria-label="Photo carousel controls">
+            <button type="button" class="carousel-arrow" id="carouselPrevious" aria-label="Previous photo" title="Previous photo">&#10094;</button>
+
+            <div class="carousel-dots" role="group" aria-label="Choose a photo">
+                <button type="button" class="carousel-dot active" data-slide="0" aria-label="Show photo 1" aria-current="true"></button>
+                <button type="button" class="carousel-dot" data-slide="1" aria-label="Show photo 2" aria-current="false"></button>
+                <button type="button" class="carousel-dot" data-slide="2" aria-label="Show photo 3" aria-current="false"></button>
+                <button type="button" class="carousel-dot" data-slide="3" aria-label="Show photo 4" aria-current="false"></button>
+                <button type="button" class="carousel-dot" data-slide="4" aria-label="Show photo 5" aria-current="false"></button>
+            </div>
+
+            <button type="button" class="carousel-arrow" id="carouselNext" aria-label="Next photo" title="Next photo">&#10095;</button>
+        </div>
+        <p class="carousel-status" id="carouselStatus" aria-live="off">1 / 5</p>
+
+        <p class="gallery-note" data-i18n="galleryNote">
+            Kuvien alkuperäiset lähteet ja käyttöoikeudet löytyvät
+            kuvaajakohtaisista linkeistä.
+        </p>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="about-content">
+
+            <h2 class="section-title" data-i18n="aboutTitle">
+                Tietoa TechCaresta
+            </h2>
+
+            <p data-i18n="aboutDescription">
+                TechCare on tietokonepalveluihin keskittyvä palvelu,
+                joka auttaa yksityishenkilöitä ja yrityksiä
+                päivittäisissä teknologian tarpeissa. Tarvitsetpa
+                apua uuden tietokoneen asennuksessa, olemassa olevan
+                laitteen ylläpidossa tai teknisen ongelman
+                ratkaisemisessa, olemme täällä auttamassa.
+                Tavoitteenamme on tehdä tietokonepalveluista
+                yksinkertaisia, luotettavia ja helposti saatavilla olevia.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<section class="service-areas" id="service-areas">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="serviceAreasTitle">
+            Toiminta-alueemme
+        </h2>
+
+        <p class="section-description" data-i18n="serviceAreasDescription">
+            TechCare tarjoaa tietokoneiden huolto-, asennus- ja vianetsintäpalveluita seuraavilla alueilla.
+        </p>
+
+        <div class="area-grid">
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Espoo</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Helsinki</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Vantaa</h3>
+            </div>
+
+            <div class="area-card">
+                <div class="area-icon" aria-hidden="true">📍</div>
+                <h3>Kauniainen</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <h2 class="section-title" data-i18n="contactTitle">
+            Ota yhteyttä
+        </h2>
+
+        <p class="section-description" data-i18n="contactDescription">
+            Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa?
+            Täytä alla oleva lomake ja kerro meille, mitä tarvitset.
+        </p>
+
+        <div class="contact-wrapper">
+
+            <div class="contact-info">
+
+                <h3 data-i18n="contactInfoTitle">
+                    Ota yhteyttä
+                </h3>
+
+                <p data-i18n="contactInfoDescription">
+                    Lähetä meille viesti, joka kuvaa tietokoneesi
+                    ongelmaa tai etsimääsi palvelua.
+                </p>
+
+                <p>
+                    <strong>Sähköposti: Miko Lievonen:</strong><br>
+                    <a href="mailto:lievonenmiko@gmail.com">
+                        lievonenmiko@gmail.com
+                    </a>
+                </p>
+
+                 <p>
+                    <strong data-i18n="phone1Label">
+                        Puhelinnumero 1:
+                    </strong><br>
+
+                    <a href="tel:+358456075039">
+                        0456075039
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Sähköposti: Ari Räsänen:</strong><br>
+                    <a href="mailto:arirasanen784@gmail.com">
+                        arirasanen784@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong data-i18n="phone2Label">
+                        Puhelinnumero 2:
+                    </strong><br>
+
+                    <a href="tel:+358449893422">
+                        0449893422
+                    </a>
+                </p>
+
+                <p>
+                    <strong data-i18n="availabilityLabel">
+                        Palvelun saatavuus:
+                    </strong><br>
+
+                    <span data-i18n="availabilityText">
+                        Soittamalla.
+                    </span>
+                </p>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <div class="form-group">
+
+                    <label for="name" data-i18n="nameLabel">
+                        Nimesi
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Anna nimesi"
+                        data-i18n-placeholder="namePlaceholder"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email" data-i18n="emailLabel">
+                        Sähköpostisi
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Anna sähköpostiosoitteesi"
+                        data-i18n-placeholder="emailPlaceholder"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                <div class="form-group">
+
+                    <label for="phone" data-i18n="phoneLabel">
+                        Puhelinnumerosi
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Anna puhelinnumerosi"
+                        data-i18n-placeholder="phonePlaceholder"
+                        autocomplete="tel"
+                    >
+
+                </div>
+
+                    <label for="service" data-i18n="serviceLabel">
+                        Mitä palvelua tarvitset?
+                    </label>
+
+                    <select id="service" name="service" required>
+
+                        <option value="" data-i18n="selectService">
+                            Valitse palvelu
+                        </option>
+
+                        <option value="Tietokoneen ylläpito" data-i18n="option1">
+                            Tietokoneen ylläpito
+                        </option>
+
+                        <option value="Tietokoneen asennus" data-i18n="option2">
+                            Tietokoneen asennus
+                        </option>
+
+                        <option value="Vianetsintä" data-i18n="option3">
+                            Vianetsintä
+                        </option>
+
+                        <option value="Muu" data-i18n="option4">
+                            Muu
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="device" data-i18n="deviceLabel">
+                        Tietokone tai laite
+                    </label>
+
+                    <input
+                        type="text"
+                        id="device"
+                        name="device"
+                        placeholder="Esimerkiksi: HP laptop, desktop PC..."
+                        data-i18n-placeholder="devicePlaceholder"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="message" data-i18n="messageLabel">
+                        Kuvaile ongelmaasi
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Kuvaile ongelmaasi..."
+                        data-i18n-placeholder="messagePlaceholder"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="button" data-i18n="submitButton">
+                    Lähetä viesti
+                </button>
+
+                <p id="form-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+
+        <p>
+            &copy; <span id="year"></span> TechCare.
+            <span data-i18n="copyright">
+                Kaikki oikeudet pidätetään.
+            </span>
+        </p>
+
+    </div>
+</footer>
+
+<script>
+
+    const translations = {
+
+        fi: {
+
+            navHome: "Koti",
+            navServices: "Palvelut",
+            navGallery: "Galleria",
+            navAbout: "Tietoja",
+            navAreas: "Toiminta-alueet",
+            navContact: "Ota yhteyttä",
+
+            heroTitle: "Tietokonehuolto ja IT-palvelut pääkaupunkiseudulla",
+
+            heroDescription: "Tarvitsetko apua tietokoneellasi? Tarjoamme luotettavia tietokoneiden ylläpito-, vianetsintä- ja asennuspalveluita, joiden avulla tekniikka voi toimia sujuvasti.",
+
+            heroButton: "Ota yhteyttä",
+
+            servicesTitle: "Palvelumme",
+
+            servicesDescription: "Tietokoneen ylläpidosta uusiin asennuksiin, autamme sinua teknologian tarpeissasi.",
+
+            service1Title: "Tietokoneen ylläpito",
+
+            service1Description: "Tietokoneiden puhdistus, suorituskyvyn parannukset, ohjelmistopäivitykset ja yleinen ylläpito tietokoneen pitämiseksi kunnossa.",
+
+            service2Title: "Tietokoneen asennus",
+
+            service2Description: "Käyttöjärjestelmän asennus, tietokoneen asetukset, ajureiden asennus ja uusien tietokoneiden määritys.",
+
+            service3Title: "Vianetsintä",
+
+            service3Description: "Hitauden poistaminen, ohjelmistoviat, yhteysvirheet, laitteistoviat ja muut tekniset ongelmat.",
+
+            galleryTitle: "Tietokoneen asennus käytännössä",
+
+            galleryDescription: "Tutustu tietokoneiden huoltoon, kannettavien korjaukseen ja IT-laitteisiin.",
+
+            photoCredit: "Kuva:",
+
+            photo1Title: "Kannettavan tietokoneen huolto",
+            photo1Description: "Kannettavan tietokoneen sisäosien tarkastus ja huolto.",
+            photo1Alt: "Kannettavaa tietokonetta huolletaan sen sisäosien ollessa esillä.",
+
+            photo2Title: "Purettu kannettava tietokone",
+            photo2Description: "Kannettavan tietokoneen osat näkyvissä huoltoa ja korjausta varten.",
+            photo2Alt: "Purettu kannettava tietokone, jonka sisäosat ovat erillään.",
+
+            photo3Title: "Tietokoneen korjaus",
+            photo3Description: "Teknikko työskentelee tietokoneen sisäisten komponenttien parissa.",
+            photo3Alt: "Teknikko korjaa tietokoneen sisäisiä komponentteja.",
+
+            photo4Title: "Palvelinympäristö",
+            photo4Description: "Palvelinräkki, jossa on useita tietokoneita ja palvelimia.",
+            photo4Alt: "Rivi tietokoneita ja palvelimia palvelinräkeissä.",
+
+            photo5Title: "Teknikko työssään",
+            photo5Description: "Teknikko työskentelee tietoteknisen laitteen parissa.",
+            photo5Alt: "Teknikko työskentelee tietokonelaitteiden parissa.",
+
+            galleryNote: "Kuvien tekijät ja Creative Commons -lisenssit löytyvät jokaisen kuvan yhteydessä olevista linkeistä.",
+
+            aboutTitle: "Tietoa TechCaresta",
+
+            aboutDescription: "TechCare on tietokonepalveluihin keskittyvä palvelu, joka auttaa yksityishenkilöitä ja yrityksiä päivittäisissä teknologian tarpeissa. Tarvitsetpa apua uuden tietokoneen asennuksessa, olemassa olevan laitteen ylläpidossa tai teknisen ongelman ratkaisemisessa, olemme täällä auttamassa. Tavoitteenamme on tehdä tietokonepalveluista yksinkertaisia, luotettavia ja helposti saatavilla olevia.",
+
+            serviceAreasTitle: "Toiminta-alueemme",
+            serviceAreasDescription: "TechCare tarjoaa tietokoneiden huolto-, asennus- ja vianetsintäpalveluita seuraavilla alueilla.",
+
+            contactTitle: "Ota yhteyttä",
+
+            contactDescription: "Onko sinulla kysymys tai tarvitsetko apua tietokoneesi kanssa? Täytä alla oleva lomake ja kerro meille, mitä tarvitset.",
+
+            contactInfoTitle: "Ota yhteyttä",
+
+            contactInfoDescription: "Lähetä meille viesti, joka kuvaa tietokoneesi ongelmaa tai etsimääsi palvelua.",
+
+            phone1Label: "Puhelinnumero 1:",
+            phone2Label: "Puhelinnumero 2:",
+
+            availabilityLabel: "Palvelun saatavuus:",
+            availabilityText: "Soittamalla.",
+
+            nameLabel: "Nimesi",
+            namePlaceholder: "Anna nimesi",
+
+            emailLabel: "Sähköpostisi",
+            emailPlaceholder: "Anna sähköpostiosoitteesi",
+
+            serviceLabel: "Mitä palvelua tarvitset?",
+            selectService: "Valitse palvelu",
+
+            option1: "Tietokoneen ylläpito",
+            option2: "Tietokoneen asennus",
+            option3: "Vianetsintä",
+            option4: "Muu",
+
+            phoneLabel: "Puhelinnumerosi",
+            phonePlaceholder: "Anna puhelinnumerosi",
+
+            deviceLabel: "Tietokone tai laite",
+            devicePlaceholder: "Esimerkiksi: HP kannettava, pöytätietokone...",
+
+            messageLabel: "Kuvaile ongelmaasi",
+            messagePlaceholder: "Kuvaile ongelmaasi...",
+
+            submitButton: "Lähetä viesti",
+
+            copyright: "Kaikki oikeudet pidätetään.",
+
+            formError: "Ole hyvä ja täytä kaikki pakolliset kentät.",
+
+            formOpening: "Avataan sähköpostisovellustasi...",
+
+            emailSubject: "Uusi tietokonepalvelukysely",
+            emailName: "Nimi",
+            emailAddress: "Sähköposti",
+            emailService: "Pyydetty palvelu",
+            emailDevice: "Laite",
+            emailMessage: "Viesti",
+            emailUnknown: "Ei määritelty",
+            customerPhoneLabel: "Puhelinnumerosi",
+            customerPhonePlaceholder: "Anna puhelinnumerosi"
+
+        },
+
+        en: {
+
+            navHome: "Home",
+            navServices: "Services",
+            navGallery: "Gallery",
+            navAbout: "About",
+            navAreas: "Service Areas",
+            navContact: "Contact us",
+
+            heroTitle: "Professional Computer Services",
+
+            heroDescription: "Need help with your computer? We provide reliable computer maintenance, troubleshooting and installation services to keep your technology running smoothly.",
+
+            heroButton: "Contact Us",
+
+            servicesTitle: "Our Services",
+
+            servicesDescription: "From computer maintenance to new installations, we are here to help with your technology needs.",
+
+            service1Title: "Computer Maintenance",
+
+            service1Description: "Computer cleaning, performance improvements, software updates and general maintenance to keep your computer running properly.",
+
+            service2Title: "Computer Installation",
+
+            service2Description: "Operating system installation, computer setup, driver installation and configuration for new computers.",
+
+            service3Title: "Troubleshooting",
+
+            service3Description: "Fixing slow performance, software errors, connection problems, hardware faults and other technical issues.",
+
+            galleryTitle: "Computer Installation in Practice",
+
+            galleryDescription: "Explore computer maintenance, laptop repairs and IT equipment.",
+
+            photoCredit: "Photo:",
+
+            photo1Title: "Laptop Maintenance",
+            photo1Description: "A laptop being inspected and serviced with its internal components exposed.",
+            photo1Alt: "A laptop being serviced with its internal components exposed.",
+
+            photo2Title: "Disassembled Laptop",
+            photo2Description: "A laptop taken apart to show its components for maintenance and repair.",
+            photo2Alt: "A disassembled laptop with its internal parts laid out.",
+
+            photo3Title: "Computer Repair",
+            photo3Description: "A technician working on the internal components of a computer.",
+            photo3Alt: "A technician repairing the internal components of a computer.",
+
+            photo4Title: "Server Environment",
+            photo4Description: "A server rack containing multiple computers and servers.",
+            photo4Alt: "A row of computer servers housed in server racks.",
+
+            photo5Title: "Technician at Work",
+            photo5Description: "A technician working with IT equipment.",
+            photo5Alt: "A technician working with computer equipment.",
+
+            galleryNote: "Image authors and Creative Commons licences are listed in the links provided with each photo.",
+
+            aboutTitle: "About TechCare",
+
+            aboutDescription: "TechCare is a computer service provider focused on helping individuals and businesses with their everyday technology needs. Whether you need help setting up a new computer, maintaining an existing device or solving a technical problem, we are here to help. Our goal is to make computer maintenance and installation simple, reliable and accessible.",
+
+            serviceAreasTitle: "Our Service Areas",
+            serviceAreasDescription: "TechCare provides computer maintenance, installation and troubleshooting services in the following areas.",
+
+            contactTitle: "Contact Us",
+
+            contactDescription: "Have a question or need help with your computer? Fill out the form below and tell us what you need.",
+
+            contactInfoTitle: "Get in Touch",
+
+            contactInfoDescription: "Send us a message describing your computer problem or the service you are looking for.",
+
+            phone1Label: "Phone Number 1:",
+            phone2Label: "Phone Number 2:",
+
+            availabilityLabel: "Service Availability:",
+            availabilityText: "By calling.",
+
+            nameLabel: "Your Name",
+            namePlaceholder: "Enter your name",
+
+            emailLabel: "Your Email",
+            emailPlaceholder: "Enter your email address",
+
+            serviceLabel: "What service do you need?",
+            selectService: "Select a service",
+
+            option1: "Computer Maintenance",
+            option2: "Computer Installation",
+            option3: "Troubleshooting",
+            option4: "Other",
+
+            phoneLabel: "Your Phone Number",
+            phonePlaceholder: "Enter your phone number",
+
+            deviceLabel: "Computer or Device",
+            devicePlaceholder: "For example: HP laptop, desktop PC...",
+
+            messageLabel: "Describe Your Problem",
+            messagePlaceholder: "Describe your problem...",
+
+            submitButton: "Send Message",
+
+            copyright: "All rights reserved.",
+
+            formError: "Please fill in all required fields.",
+
+            formOpening: "Opening your email application...",
+
+            emailSubject: "New Computer Service Inquiry",
+            emailName: "Name",
+            emailAddress: "Email",
+            emailService: "Requested Service",
+            emailDevice: "Device",
+            emailMessage: "Message",
+            emailUnknown: "Not specified",
+            customerPhoneLabel: "Your Phone Number",
+            customerPhonePlaceholder: "Enter your phone number"
+
+        },
+
+        sv: {
+
+            navHome: "Hem",
+            navServices: "Tjänster",
+            navGallery: "Galleri",
+            navAbout: "Om oss",
+            navAreas: "Serviceområden",
+            navContact: "Kontakta oss",
+
+            heroTitle: "Professionella datortjänster",
+
+            heroDescription: "Behöver du hjälp med din dator? Vi erbjuder pålitliga tjänster för datorunderhåll, felsökning och installation för att hålla din teknik igång smidigt.",
+
+            heroButton: "Kontakta oss",
+
+            servicesTitle: "Våra tjänster",
+
+            servicesDescription: "Från datorunderhåll till nya installationer, vi hjälper dig med dina tekniska behov.",
+
+            service1Title: "Datorunderhåll",
+
+            service1Description: "Rengöring av datorer, prestandaförbättringar, programuppdateringar och allmänt underhåll för att hålla din dator i gott skick.",
+
+            service2Title: "Datorinstallation",
+
+            service2Description: "Installation av operativsystem, datorinställningar, drivrutinsinstallation och konfiguration för nya datorer.",
+
+            service3Title: "Felsökning",
+
+            service3Description: "Åtgärd av långsam prestanda, programvarufel, anslutningsproblem, hårdvarufel och andra tekniska problem.",
+
+            galleryTitle: "Datorinstallation i praktiken",
+
+            galleryDescription: "Utforska datorunderhåll, reparation av bärbara datorer och IT-utrustning.",
+
+            photoCredit: "Foto:",
+
+            photo1Title: "Underhåll av bärbar dator",
+            photo1Description: "En bärbar dator kontrolleras och servas med de inre komponenterna synliga.",
+            photo1Alt: "En bärbar dator servas med de inre komponenterna synliga.",
+
+            photo2Title: "Demonterad bärbar dator",
+            photo2Description: "En bärbar dator har tagits isär för att visa komponenterna vid underhåll och reparation.",
+            photo2Alt: "En demonterad bärbar dator med de inre delarna utlagda.",
+            
+            photo3Title: "Datorreparation",
+            photo3Description: "En tekniker arbetar med datorns interna komponenter.",
+            photo3Alt: "En tekniker reparerar datorns interna komponenter.",
+
+            photo4Title: "Servermiljö",
+            photo4Description: "Ett serverrack med flera datorer och servrar.",
+            photo4Alt: "En rad datorer och servrar i serverrack.",
+
+            photo5Title: "Tekniker i arbete",
+            photo5Description: "En tekniker arbetar med IT-utrustning.",
+            photo5Alt: "En tekniker arbetar med datorutrustning.",
+
+            galleryNote: "Bildskapare och Creative Commons-licenser anges i länkarna intill varje foto.",
+
+            aboutTitle: "Om TechCare",
+            
+            aboutDescription: "TechCare är en datorserviceleverantör som fokuserar på att hjälpa individer och företag med deras dagliga tekniska behov. Oavsett om du behöver hjälp med att ställa in en ny dator, underhålla en befintlig enhet eller lösa ett tekniskt problem, är vi här för att hjälpa till. Vårt mål är att göra datorunderhåll och installation enkelt, pålitligt och tillgängligt.",
+
+            serviceAreasTitle: "Våra serviceområden",
+            serviceAreasDescription: "TechCare erbjuder tjänster för datorunderhåll, installation och felsökning i följande områden.",
+
+            contactTitle: "Kontakta oss",
+            
+            contactDescription: "Har du en fråga eller behöver hjälp med din dator? Fyll i formuläret nedan och berätta vad du behöver.",
+            
+            contactInfoTitle: "Kom i kontakt",
+
+            contactInfoDescription: "Skicka oss ett meddelande som beskriver ditt datorproblem eller den tjänst du söker.",
+
+            phone1Label: "Telefonnummer 1:",
+            phone2Label: "Telefonnummer 2:",
+
+            availabilityLabel: "Tjänstens tillgänglighet:",
+            availabilityText: "Genom att ringa.",
+
+            nameLabel: "Ditt namn",
+            namePlaceholder: "Ange ditt namn",
+
+            emailLabel: "Din e-post",
+            emailPlaceholder: "Ange din e-postadress",
+
+            serviceLabel: "Vilken tjänst behöver du?",
+            selectService: "Välj en tjänst",
+
+            option1: "Datorunderhåll",
+            option2: "Datorinstallation",
+            option3: "Felsökning",
+            option4: "Annat",
+
+            phoneLabel: "Ditt telefonnummer",
+            phonePlaceholder: "Ange ditt telefonnummer",
+
+            deviceLabel: "Dator eller enhet",
+            devicePlaceholder: "Till exempel: HP bärbar dator, stationär PC...",
+
+            messageLabel: "Beskriv ditt problem",
+            messagePlaceholder: "Beskriv ditt problem...",
+
+            customerPhoneLabel: "Ditt telefonnummer",
+            customerPhonePlaceholder: "Ange ditt telefonnummer",
+
+            submitButton: "Skicka meddelande",
+
+            copyright: "Alla rättigheter förbehållna.",
+            formError: "Fyll i alla obligatoriska fält.",
+            formOpening: "Öppnar ditt e-postprogram...",
+            emailSubject: "Ny förfrågan om datortjänster",
+            emailName: "Namn",
+            emailAddress: "E-post",
+            emailService: "Önskad tjänst",
+            emailDevice: "Enhet",
+            emailMessage: "Meddelande",
+            emailUnknown: "Ej angivet",
+            customerPhoneLabel: "Ditt telefonnummer",
+            customerPhonePlaceholder: "Ange ditt telefonnummer"
+        }
+    };
+
+    let currentLanguage = "fi";
+
+    // This function is attached to window so it is available to the page.
+    window.changeLanguage = function(language) {
+
+        if (!Object.prototype.hasOwnProperty.call(translations, language)) {
+            return;
+        }
+
+        currentLanguage = language;
+        const text = translations[language];
+
+        document.documentElement.lang = language;
+
+        // Translate normal text.
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const key = element.dataset.i18n;
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
+                element.textContent = text[key];
+            }
+        });
+
+        // Translate image descriptions for accessibility.
+        document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+            const key = element.dataset.i18nAlt;
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
+                element.alt = text[key];
+            }
+        });
+
+        // Translate input placeholders.
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            const key = element.dataset.i18nPlaceholder;
+            if (Object.prototype.hasOwnProperty.call(text, key)) {
+                element.placeholder = text[key];
+            }
+        });
+
+        // Update the active language button and accessibility state.
+        const languageButtons = {
+            fi: document.getElementById("fiButton"),
+            en: document.getElementById("usButton"),
+            sv: document.getElementById("seButton")
+        };
+
+        Object.entries(languageButtons).forEach(([code, button]) => {
+            const isActive = code === language;
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
+
+        // Set the browser tab title for the selected language.
+        const pageTitles = {
+            fi: "TechCare | Tietokonepalvelut",
+            en: "TechCare | Computer Services",
+            sv: "TechCare | Datorservice"
+        };
+        document.title = pageTitles[language];
+
+        const formMessage = document.getElementById("form-message");
+        if (formMessage) {
+            formMessage.textContent = "";
+        }
+
+        // Remember the selected language when browser storage is available.
+        try {
+            localStorage.setItem("techcare-language", language);
+        } catch (error) {
+            // Language switching still works when storage is disabled.
+        }
+    };
+
+    // Connect the three flag buttons to the language function.
+    document.getElementById("fiButton").addEventListener("click", () => {
+        window.changeLanguage("fi");
+    });
+
+    document.getElementById("usButton").addEventListener("click", () => {
+        window.changeLanguage("en");
+    });
+
+    document.getElementById("seButton").addEventListener("click", () => {
+        window.changeLanguage("sv");
+    });
+
+
+    // PHOTO CAROUSEL: automatically show the next photo every 20 seconds.
+    const photoCarousel = document.getElementById("photoCarousel");
+
+    if (photoCarousel) {
+        const carouselSlides = Array.from(
+            photoCarousel.querySelectorAll(".carousel-slide")
+        );
+        const carouselDots = Array.from(
+            document.querySelectorAll(".carousel-dot")
+        );
+        const previousButton = document.getElementById("carouselPrevious");
+        const nextButton = document.getElementById("carouselNext");
+        const carouselStatus = document.getElementById("carouselStatus");
+
+        let currentSlide = 0;
+        let carouselTimer;
+
+        function showCarouselSlide(index) {
+            currentSlide = (index + carouselSlides.length) % carouselSlides.length;
+
+            carouselSlides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === currentSlide;
+                slide.classList.toggle("active", isActive);
+                slide.setAttribute("aria-hidden", String(!isActive));
+            });
+
+            carouselDots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === currentSlide;
+                dot.classList.toggle("active", isActive);
+                dot.setAttribute("aria-current", String(isActive));
+            });
+
+            carouselStatus.textContent = `${currentSlide + 1} / ${carouselSlides.length}`;
+        }
+
+        function restartCarouselTimer() {
+            window.clearInterval(carouselTimer);
+            carouselTimer = window.setInterval(() => {
+                showCarouselSlide(currentSlide + 1);
+            }, 20000);
+        }
+
+        previousButton.addEventListener("click", () => {
+            showCarouselSlide(currentSlide - 1);
+            restartCarouselTimer();
+        });
+
+        nextButton.addEventListener("click", () => {
+            showCarouselSlide(currentSlide + 1);
+            restartCarouselTimer();
+        });
+
+        carouselDots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                showCarouselSlide(Number(dot.dataset.slide));
+                restartCarouselTimer();
+            });
+        });
+
+        showCarouselSlide(0);
+        restartCarouselTimer();
+    }
+
+    // Set the copyright year.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Restore the last selected language, or use Finnish by default.
+    let savedLanguage = "fi";
+    try {
+        const storedLanguage = localStorage.getItem("techcare-language");
+        if (storedLanguage && Object.prototype.hasOwnProperty.call(translations, storedLanguage)) {
+            savedLanguage = storedLanguage;
+        }
+    } catch (error) {
+        // Use Finnish when browser storage is unavailable.
+    }
+
+    window.changeLanguage(savedLanguage);
+
+    document.getElementById("contactForm").addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            const text = translations[currentLanguage];
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+            
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const serviceOption =
+                document.getElementById("service").selectedOptions[0];
+
+            const serviceKey =
+                serviceOption.dataset.i18n;
+
+            const service =
+                text[serviceKey] || serviceOption.value;
+
+            const device =
+                document.getElementById("device").value.trim();
+
+            const message =
+                document.getElementById("message").value.trim();
+
+            if (!name || !email || !serviceOption.value || !message) {
+
+                document.getElementById("form-message").textContent =
+                    text.formError;
+
+                return;
+
+            }
+
+            const businessEmail =
+                "lievonenmiko@gmail.com,autohuoltopaivassa@gmail.com";
+
+            const subject = encodeURIComponent(
+                text.emailSubject + " - " + service
+            );
+
+            const body = encodeURIComponent(
+
+                text.emailName + ": " + name + "\n" +
+
+                text.emailAddress + ": " + email + "\n" +
+
+                text.customerPhoneLabel + ": " +
+                (phone || text.emailUnknown) + "\n" +
+
+                text.emailService + ": " + service + "\n" +
+
+                text.emailDevice + ": " +
+                (device || text.emailUnknown) + "\n\n" +
+
+                text.emailMessage + ":\n" + message
+
+            );
+
+            const mailtoLink =
+                "mailto:" + businessEmail +
+                "?subject=" + subject +
+                "&body=" + body;
+
+
+            document.getElementById("form-message").textContent =
+                text.formOpening;
+
+            window.location.href = mailtoLink;
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
